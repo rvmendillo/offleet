@@ -1,5 +1,6 @@
 package com.computercyantist.app.ui.listen
 
+import com.computercyantist.app.ui.common.LightSystemBars
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -154,6 +155,7 @@ fun MiniPlayerBar(onOpen: () -> Unit) {
 
 @Composable
 fun NowPlayingScreen(nav: NavHostController) {
+    LightSystemBars()
     val app = LocalApp.current
     val ctl: AudiobookController = app.audiobook
     val book by ctl.book.collectAsState()

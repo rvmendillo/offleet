@@ -1,5 +1,6 @@
 package com.computercyantist.app.ui.tutorial
 
+import com.computercyantist.app.ui.common.LightSystemBars
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -99,6 +100,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun TutorialScreen(nav: NavHostController, problemId: String, approachId: String) {
+    LightSystemBars()
     val app = LocalApp.current
     val activity = LocalActivity.current
     val content = app.content.content.collectAsState().value ?: return

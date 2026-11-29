@@ -21,7 +21,7 @@ adb logcat -G 16M >/dev/null 2>&1 || true
 adb logcat -b all -c >/dev/null 2>&1 || true
 STATUS=0
 
-launch() { adb shell am force-stop "$PKG"; adb shell am start -W -n "$PKG/$ACT" "$@" >/dev/null; }
+launch() { adb shell am force-stop "$PKG" </dev/null; adb shell am start -W -n "$PKG/$ACT" "$@" >/dev/null </dev/null; }
 
 if [ "$SELFTEST" = "true" ]; then
   adb logcat -c
@@ -54,7 +54,8 @@ fi
 
 adb logcat -c
 WAIT=5
-while read -r name args; do
+# the list is read on descriptor 3: adb reads standard input and would swallow the rest of it
+while read -r name args <&3; do
   case "$name" in ''|'#'*) continue ;; esac
   if [ "$name" = "wait" ]; then WAIT=$args; continue; fi
   if [ "$name" = "dark" ]; then adb shell cmd uimode night yes >/dev/null 2>&1 || true; continue; fi
@@ -66,7 +67,7 @@ while read -r name args; do
     if ! adb shell ps -A 2>/dev/null | grep -q "$PKG"; then echo "app not running after $name"; STATUS=1; fi
   fi
   echo "shot $name"
-done < scripts/ci/android_screens.txt
+done 3< scripts/ci/android_screens.txt
 adb shell cmd uimode night no >/dev/null 2>&1 || true
 
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null || true

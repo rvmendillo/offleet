@@ -82,8 +82,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 35, selftest: true }   # current Android with an up-to-date WebView: every solution through the IDE engines
-          - { api: 24, selftest: false }  # minSdk (Android 7.0): the app must run; the editor asks for a WebView update
+          # current Android with an up-to-date WebView: every solution through the IDE engines
+          - { api: 35, target: google_apis, arch: x86_64, selftest: true }
+          # minSdk (Android 7.0): the app must run; the editor asks for a WebView update. The 32-bit AOSP image boots
+          # reliably on CI (the x86_64 Google APIs image for API 24 didn't finish booting)
+          - { api: 24, target: default, arch: x86, selftest: false }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -97,8 +100,9 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
-          target: google_apis
-          arch: x86_64
+          target: ${{ matrix.target }}
+          arch: ${{ matrix.arch }}
+          emulator-boot-timeout: 900
           # 1080 x 1920 (9:16), the shape Play accepts for phone screenshots
           profile: pixel_2
           ram-size: 4096M

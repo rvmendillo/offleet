@@ -1,5 +1,6 @@
 package com.computercyantist.app.ui.onboarding
 
+import com.computercyantist.app.ui.common.LightSystemBars
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,6 +55,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun OnboardingScreen() {
+    LightSystemBars()
     val app = LocalApp.current
     val pager = rememberPagerState { 3 }
     val scope = rememberCoroutineScope()

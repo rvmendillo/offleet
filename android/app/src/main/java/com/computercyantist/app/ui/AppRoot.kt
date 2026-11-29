@@ -1,5 +1,6 @@
 package com.computercyantist.app.ui
 
+import com.computercyantist.app.ui.common.LightSystemBars
 import android.app.Activity
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -158,6 +159,7 @@ fun AppRoot(activity: Activity) {
 
 @Composable
 private fun Splash(error: String?) {
+    LightSystemBars()
     Box(Modifier.fillMaxSize().background(Brand.Navy), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
             LogoMark(120.dp)

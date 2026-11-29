@@ -67,6 +67,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -407,3 +408,25 @@ fun CodeLine(number: Int, text: AnnotatedString, fontSize: Int, active: Boolean)
 
 /** Clickable surface (chips draw their own selection state). */
 fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier = this.clickable(onClick = onClick)
+
+/**
+ * Light status and navigation bar icons while a dark full-screen surface is showing (tutorial, editor, interview,
+ * player, onboarding), whatever the app theme; the previous style comes back when the screen goes away.
+ */
+@Composable
+fun LightSystemBars() {
+    val view = androidx.compose.ui.platform.LocalView.current
+    val activity = androidx.activity.compose.LocalActivity.current
+    if (view.isInEditMode || activity == null) return
+    DisposableEffect(activity) {
+        val controller = androidx.core.view.WindowCompat.getInsetsController(activity.window, view)
+        val status = controller.isAppearanceLightStatusBars
+        val nav = controller.isAppearanceLightNavigationBars
+        controller.isAppearanceLightStatusBars = false
+        controller.isAppearanceLightNavigationBars = false
+        onDispose {
+            controller.isAppearanceLightStatusBars = status
+            controller.isAppearanceLightNavigationBars = nav
+        }
+    }
+}

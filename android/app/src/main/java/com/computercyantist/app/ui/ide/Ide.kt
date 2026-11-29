@@ -1,5 +1,6 @@
 package com.computercyantist.app.ui.ide
 
+import com.computercyantist.app.ui.common.LightSystemBars
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -480,6 +481,7 @@ fun EditorUnavailable(support: WebViewSupport, modifier: Modifier = Modifier) {
 /** Full-screen code editor for a problem (or the playground when problemId is null). */
 @Composable
 fun IdeScreen(nav: NavHostController, problemId: String?, lang: String) {
+    LightSystemBars()
     val app = LocalApp.current
     val content = app.content.content.collectAsState().value ?: return
     val problem = problemId?.let { content.problem(it) }
@@ -581,6 +583,7 @@ fun ProblemStatementSheet(problem: Problem, onDismiss: () -> Unit) {
 /** CI: runs every reference solution through the in-app engines; writes files/selftest.json and logs CC-SELFTEST. */
 @Composable
 fun SelfTestScreen() {
+    LightSystemBars()
     val app = LocalApp.current
     val context = LocalContext.current
     val (controller, support) = rememberIdeController()

@@ -1,5 +1,6 @@
 package com.computercyantist.app.ui.interview
 
+import com.computercyantist.app.ui.common.LightSystemBars
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
@@ -94,6 +95,7 @@ private const val OWNER = "interview"
 /** The spoken mock interview for one problem: talk (or type) to the interviewer, then code in the IDE. */
 @Composable
 fun InterviewScreen(nav: NavHostController, problemId: String, lang: String) {
+    LightSystemBars()
     val app = LocalApp.current
     val content = app.content.content.collectAsState().value ?: return
     val problem = content.problem(problemId) ?: return
