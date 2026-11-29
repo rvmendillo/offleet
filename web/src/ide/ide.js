@@ -94,15 +94,19 @@ function applyTheme() {
 }
 
 // keep the layout above the on-screen keyboard
+// iOS shrinks the visual viewport; Android resizes the whole page and reports the keyboard via setKeyboard()
+let nativeKeyboard = null;
+let applyViewport = () => {};
 function trackViewport() {
   const vv = window.visualViewport;
   const apply = () => {
     const height = vv ? vv.height : window.innerHeight;
     document.documentElement.style.setProperty("--app-h", height + "px");
     document.documentElement.style.setProperty("--app-top", (vv ? vv.offsetTop : 0) + "px");
-    const keyboard = vv ? window.innerHeight - vv.height > 120 : false;
+    const keyboard = nativeKeyboard !== null ? nativeKeyboard : vv ? window.innerHeight - vv.height > 120 : false;
     document.documentElement.classList.toggle("kb", keyboard);
   };
+  applyViewport = apply;
   apply();
   if (vv) { vv.addEventListener("resize", apply); vv.addEventListener("scroll", apply); }
   window.addEventListener("resize", apply);
@@ -586,6 +590,8 @@ const api = {
   setSettings(s) { Object.assign(S.settings, s || {}); applyTheme(); editor.applySettings(S.settings); },
   setChrome(c) { Object.assign(S.chrome, c || {}); renderToolbar(); },
   setReadOnly(ro) { editor.setReadOnly(ro); },
+  /** Hosts that resize the page for the on-screen keyboard (Android) say whether it is showing. */
+  setKeyboard(on) { nativeKeyboard = !!on; applyViewport(); },
   setCode(code) { editor.setDoc(code); },
   reset: resetCode,
   focus() { editor.focus(); },

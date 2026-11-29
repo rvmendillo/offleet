@@ -5,7 +5,7 @@
   "description": "Offline IDE for ComputerCyantist: CodeMirror editor, Java engine (Java subset compiled to JS) and Pyodide-based Python runner",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node test/run_corpus.mjs && node test/complete_cases.mjs && node test/python_complete_cases.mjs && node test/run_python_corpus.mjs && node test/python_cases.mjs",
+    "test": "node test/run_corpus.mjs && node test/complete_cases.mjs && node test/python_complete_cases.mjs && node test/run_python_corpus.mjs && node test/python_cases.mjs && node test/engine_client_cases.mjs",
     "test:jvm": "node test/diff_jvm.mjs",
     "test:e2e": "node build.mjs --no-copy && node test/ide_e2e.cjs"
   },

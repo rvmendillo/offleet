@@ -359,7 +359,9 @@ final class InterviewSession: ObservableObject {
 
     /// Text that reads well aloud: no markdown, symbols spelled out.
     static func speakable(_ s: String) -> String {
-        var t = s.replacingOccurrences(of: "`", with: "").replacingOccurrences(of: "**", with: "").replacingOccurrences(of: "*", with: "")
+        // "5 * 10^4" is multiplication; other asterisks are markdown emphasis
+        var t = s.replacingOccurrences(of: " * ", with: " times ").replacingOccurrences(of: "`", with: "")
+            .replacingOccurrences(of: "**", with: "").replacingOccurrences(of: "*", with: "")
         t = t.replacingOccurrences(of: "≤", with: " at most ").replacingOccurrences(of: "≥", with: " at least ")
             .replacingOccurrences(of: "<=", with: " at most ").replacingOccurrences(of: ">=", with: " at least ")
             .replacingOccurrences(of: "²", with: " squared").replacingOccurrences(of: "·", with: " times ")

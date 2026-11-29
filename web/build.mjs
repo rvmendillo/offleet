@@ -1,4 +1,4 @@
-// Builds the IDE into dist/ and copies it into the iOS and Android apps.
+// Builds the IDE into dist/ and copies it into the iOS app (Android's Gradle build syncs dist/ itself).
 //   node build.mjs            build + copy
 //   node build.mjs --no-copy  build only (tests)
 import * as esbuild from "esbuild";
@@ -36,7 +36,7 @@ walk(dist);
 console.log(`dist: ide.js ${(size(path.join(dist, "ide.js")) / 1024).toFixed(0)} KB, engine-worker.js ${(size(path.join(dist, "engine-worker.js")) / 1024).toFixed(0)} KB, total ${(total / 1048576).toFixed(1)} MB`);
 
 if (!process.argv.includes("--no-copy")) {
-  const targets = [path.join(root, "Offleet/Resources/Web"), path.join(root, "android/app/src/main/assets/web")];
+  const targets = [path.join(root, "Offleet/Resources/Web")];
   for (const t of targets) {
     if (!fs.existsSync(path.dirname(t))) continue;
     fs.rmSync(t, { recursive: true, force: true });

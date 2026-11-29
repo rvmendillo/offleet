@@ -13,28 +13,39 @@ export class EngineClient {
     this.mode = null;
     this.pythonReady = false;
     this.restarts = 0;
+    this.forceInline = false; // set when the worker can't load Python
   }
 
-  async start() {
-    if (this.worker || this.inline) return this.mode;
-    try {
-      const w = new Worker(this.workerUrl);
-      this.worker = w;
-      w.onmessage = (ev) => this.receive(ev.data);
-      w.onerror = (ev) => {
-        ev.preventDefault?.();
-        if (!this.mode) return; // startup failure is handled by the ping timeout below
-        this.crash("The engine stopped unexpectedly.");
-      };
-      await this.raw("init", { pyodideBase: this.pyodideBase }, 8000);
-      this.mode = "worker";
-    } catch (e) {
-      // Workers unavailable (or blocked): run the engine on the page instead
-      if (this.worker) { try { this.worker.terminate(); } catch {} this.worker = null; }
-      this.rejectAll("engine restarted");
-      await this.startInline();
-      this.mode = "inline";
+  /** Starts the engine once; concurrent callers share the same start. */
+  start() {
+    if (this.mode && (this.worker || this.inline)) return Promise.resolve(this.mode);
+    if (!this.starting) this.starting = this.startOnce().finally(() => { this.starting = null; });
+    return this.starting;
+  }
+
+  async startOnce() {
+    if (this.inline) { this.mode = "inline"; return this.mode; }
+    if (!this.forceInline) {
+      try {
+        const w = new Worker(this.workerUrl);
+        this.worker = w; // set before the first await: calls made meanwhile queue up in the worker
+        w.onmessage = (ev) => this.receive(ev.data);
+        w.onerror = (ev) => {
+          ev.preventDefault?.();
+          if (!this.mode) return; // startup failure is handled by the ping timeout below
+          this.crash("The engine stopped unexpectedly.");
+        };
+        await this.raw("init", { pyodideBase: this.pyodideBase }, 8000);
+        this.mode = "worker";
+        return this.mode;
+      } catch (e) {
+        // Workers unavailable (or blocked): run the engine on the page instead
+        if (this.worker) { try { this.worker.terminate(); } catch {} this.worker = null; }
+        this.rejectAll("engine restarted");
+      }
     }
+    await this.startInline();
+    this.mode = "inline";
     return this.mode;
   }
 
@@ -99,12 +110,33 @@ export class EngineClient {
     if (this.pythonReady) return;
     if (!this.pyLoading) {
       this.onStatus({ python: "loading" });
-      this.pyLoading = this.raw("py.load", {}, 90000)
+      this.pyLoading = this.loadPythonOnce()
         .then((r) => { this.pythonReady = true; this.onStatus({ python: "ready", version: r.version }); return r; })
         .catch((e) => { this.onStatus({ python: "failed", error: e.message }); throw e; })
         .finally(() => { this.pyLoading = null; });
     }
     return this.pyLoading;
+  }
+
+  async loadPythonOnce() {
+    await this.start();
+    try {
+      return await this.raw("py.load", {}, 90000);
+    } catch (e) {
+      if (this.inline) throw e; // already on the page: a real failure
+      if (!e.restarted) {
+        // The worker couldn't load the runtime. Some hosts don't route a worker's requests to the app's asset
+        // handler (some Android WebViews do this): run the engine on the page instead.
+        this.forceInline = true;
+        if (this.worker) { try { this.worker.terminate(); } catch {} }
+        this.worker = null;
+        this.mode = null;
+        this.rejectAll("engine moved to the page");
+      }
+      // try once more: on the page, or in the worker that replaced a restarted one
+      await this.start();
+      return await this.raw("py.load", {}, 90000);
+    }
   }
 
   timeout(id) {
