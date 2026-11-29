@@ -1,0 +1,10 @@
+{
+  "name": "offleet-ide",
+  "private": true,
+  "type": "module",
+  "description": "Offline IDE for Offleet: CodeMirror editor, Java engine (Java subset compiled to JS) and Pyodide-based Python runner",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run_all.mjs"
+  }
+}
