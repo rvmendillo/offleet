@@ -52,6 +52,16 @@ PY
   fi
 fi
 
+# a clean status bar for the store screenshots (SystemUI demo mode: fixed clock, full battery and signal)
+adb shell settings put global sysui_demo_allowed 1 </dev/null >/dev/null 2>&1 || true
+demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" </dev/null >/dev/null 2>&1 || true; }
+demo enter
+demo clock -e hhmm 0941
+demo battery -e level 100 -e plugged false
+demo network -e wifi show -e level 4
+demo network -e mobile show -e datatype none -e level 4
+demo notifications -e visible false
+
 adb logcat -c
 WAIT=5
 # the list is read on descriptor 3: adb reads standard input and would swallow the rest of it
@@ -69,6 +79,7 @@ while read -r name args <&3; do
   echo "shot $name"
 done 3< scripts/ci/android_screens.txt
 adb shell cmd uimode night no >/dev/null 2>&1 || true
+demo exit
 
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null || true
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null || true

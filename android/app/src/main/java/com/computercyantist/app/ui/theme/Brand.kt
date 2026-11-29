@@ -113,6 +113,19 @@ private val DarkColors = darkColorScheme(
 @Composable
 fun CCTheme(appearance: String, content: @Composable () -> Unit) {
     val dark = when (appearance) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
+    // status and navigation bar icons follow the app's theme (it can differ from the system's) and turn light
+    // on dark full-screen surfaces
+    val lightIcons = !dark && com.computercyantist.app.ui.common.SystemBarsState.darkScreens.intValue == 0
+    val view = androidx.compose.ui.platform.LocalView.current
+    val activity = androidx.activity.compose.LocalActivity.current
+    if (!view.isInEditMode && activity != null) {
+        androidx.compose.runtime.SideEffect {
+            androidx.core.view.WindowCompat.getInsetsController(activity.window, view).apply {
+                isAppearanceLightStatusBars = lightIcons
+                isAppearanceLightNavigationBars = lightIcons
+            }
+        }
+    }
     MaterialTheme(colorScheme = if (dark) DarkColors else LightColors, content = content)
 }
 

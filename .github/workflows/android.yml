@@ -3,7 +3,7 @@ name: Android (ComputerCyantist)
 on:
   push:
     branches: ["**"]
-    paths-ignore: ["**.md", "docs/**"]
+    paths-ignore: ["**.md", "docs/**", "store/**"]
   workflow_dispatch:
 
 concurrency:
