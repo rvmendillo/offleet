@@ -237,7 +237,7 @@ final class AudiobookPlayer: ObservableObject {
         guard let book, let chapter else { return }
         var info: [String: Any] = [
             MPMediaItemPropertyTitle: chapter.title,
-            MPMediaItemPropertyArtist: "Offleet · \(Presenter.find(UserDefaults.standard.string(forKey: AppSettings.Keys.presenter) ?? "").name)",
+            MPMediaItemPropertyArtist: "ComputerCyantist · \(Presenter.find(UserDefaults.standard.string(forKey: AppSettings.Keys.presenter) ?? "").name)",
             MPMediaItemPropertyAlbumTitle: book.title,
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,
             MPMediaItemPropertyPlaybackDuration: Double(max(chapter.paras.count, 1)) * 20,

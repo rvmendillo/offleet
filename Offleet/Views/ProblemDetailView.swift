@@ -117,7 +117,7 @@ struct ProblemDetailView: View {
             .foregroundStyle(.white)
             .padding(14)
             .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Brand.gradient))
-            .shadow(color: Brand.violet.opacity(0.3), radius: 10, y: 5)
+            .shadow(color: Brand.blue.opacity(0.3), radius: 10, y: 5)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Watch the animated walkthrough")
@@ -154,7 +154,7 @@ struct ProblemDetailView: View {
 
     private func exampleLine(_ label: String, _ value: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text(label).font(.caption.weight(.bold)).foregroundStyle(Brand.indigo).frame(width: 52, alignment: .leading)
+            Text(label).font(.caption.weight(.bold)).foregroundStyle(Brand.teal).frame(width: 52, alignment: .leading)
             Text(value).font(.system(size: 14, design: .monospaced)).textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -165,7 +165,7 @@ struct ProblemDetailView: View {
             SectionHeader(title: "Constraints")
             ForEach(p.constraints, id: \.self) { c in
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Circle().fill(Brand.indigo).frame(width: 5, height: 5)
+                    Circle().fill(Brand.teal).frame(width: 5, height: 5)
                     MarkdownText(text: c).font(.system(size: 14, design: .monospaced))
                 }
             }

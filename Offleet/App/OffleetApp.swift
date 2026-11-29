@@ -15,7 +15,7 @@ struct OffleetApp: App {
                 .environmentObject(settings)
                 .environmentObject(audiobook)
                 .preferredColorScheme(settings.colorScheme)
-                .tint(Brand.indigo)
+                .tint(Brand.teal)
         }
     }
 }

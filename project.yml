@@ -1,6 +1,6 @@
 name: Offleet
 options:
-  bundleIdPrefix: app.offleet
+  bundleIdPrefix: com.computercyantist
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
@@ -26,7 +26,7 @@ targets:
     info:
       path: Offleet/Info.plist
       properties:
-        CFBundleDisplayName: Offleet
+        CFBundleDisplayName: ComputerCyantist
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
@@ -48,8 +48,8 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.offleet.ios
-        PRODUCT_NAME: Offleet
+        PRODUCT_BUNDLE_IDENTIFIER: com.computercyantist.app
+        PRODUCT_NAME: ComputerCyantist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"

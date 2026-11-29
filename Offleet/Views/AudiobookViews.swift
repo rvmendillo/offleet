@@ -150,7 +150,7 @@ struct NowPlayingView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(hex: audiobook.book?.color ?? "#4F46E5").opacity(0.55), Brand.ink], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [Color(hex: audiobook.book?.color ?? "#0A7A8C").opacity(0.55), Brand.ink], startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
             VStack(spacing: 18) {
                 Capsule().fill(Color.white.opacity(0.3)).frame(width: 40, height: 5).padding(.top, 8)

@@ -59,7 +59,7 @@ export class Compiler {
 
   run() {
     let unit;
-    try { unit = parse(this.src); }
+    try { unit = parse(this.src, { anyExprStmt: !!this.opts.complete }); }
     catch (e) {
       if (!(e instanceof CompileError)) throw e;
       return this.result(null, [new Diag(e.message, e.pos, e.end)]);

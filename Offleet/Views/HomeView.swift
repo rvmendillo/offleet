@@ -15,7 +15,7 @@ struct HomeView: View {
                     if let id = progress.data.lastProblem, let p = content.problem(id) {
                         NavigationLink(value: Route.problem(p.id)) {
                             HStack(spacing: 12) {
-                                Image(systemName: "arrow.uturn.forward.circle.fill").font(.title).foregroundStyle(Brand.indigo)
+                                Image(systemName: "arrow.uturn.forward.circle.fill").font(.title).foregroundStyle(Brand.teal)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Pick up where you left off").font(.caption.weight(.bold)).foregroundStyle(.secondary)
                                     Text(p.title).font(.headline).lineLimit(1)
@@ -30,7 +30,7 @@ struct HomeView: View {
                     if !progress.dueKeys.isEmpty {
                         NavigationLink(value: Route.review) {
                             HStack(spacing: 12) {
-                                Image(systemName: "arrow.triangle.2.circlepath.circle.fill").font(.largeTitle).foregroundStyle(Brand.violet)
+                                Image(systemName: "arrow.triangle.2.circlepath.circle.fill").font(.largeTitle).foregroundStyle(Brand.blue)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("\(progress.dueKeys.count) reviews due today").font(.headline)
                                     Text("Spaced repetition keeps patterns fresh").font(.caption).foregroundStyle(.secondary)
@@ -151,7 +151,7 @@ struct HomeView: View {
         return HStack(spacing: 10) {
             stat("\(solved)/\(algo)", "solved", "checkmark.circle.fill", Brand.mint)
             stat("\(progress.streak)", "day streak", "flame.fill", Color(hex: "#F97316"))
-            stat("\(progress.data.learned.count)/\(bites)", "bites learned", "brain.head.profile", Brand.violet)
+            stat("\(progress.data.learned.count)/\(bites)", "bites learned", "brain.head.profile", Brand.blue)
         }
     }
 
@@ -174,17 +174,17 @@ struct HomeView: View {
                 }
                 .buttonStyle(.plain)
                 NavigationLink(value: Route.review) {
-                    action("Review", "\(progress.dueKeys.count) due today", "arrow.triangle.2.circlepath", Brand.violet)
+                    action("Review", "\(progress.dueKeys.count) due today", "arrow.triangle.2.circlepath", Brand.blue)
                 }
                 .buttonStyle(.plain)
             }
             HStack(spacing: 10) {
                 NavigationLink(value: Route.patternQuiz) {
-                    action("Pattern quiz", "Spot the right technique", "puzzlepiece.extension.fill", Brand.indigo)
+                    action("Pattern quiz", "Spot the right technique", "puzzlepiece.extension.fill", Brand.teal)
                 }
                 .buttonStyle(.plain)
                 Button { tab = .listen } label: {
-                    action("Audiobooks", "Learn hands-free", "headphones", Brand.cyan)
+                    action("Audiobooks", "Learn hands-free", "headphones", Brand.teal)
                 }
                 .buttonStyle(.plain)
             }
@@ -228,7 +228,7 @@ struct TrackCard: View {
         .frame(width: 210, height: 170)
         .background(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(LinearGradient(colors: [color, color.opacity(0.6), Brand.indigo.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .fill(LinearGradient(colors: [color, color.opacity(0.6), Brand.teal.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing))
         )
     }
 }

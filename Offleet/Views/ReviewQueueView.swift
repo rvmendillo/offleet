@@ -11,7 +11,7 @@ struct ReviewQueueView: View {
     var body: some View {
         VStack(spacing: 16) {
             if let key = queue.first {
-                ProgressView(value: Double(reviewedCount), total: Double(reviewedCount + queue.count)).tint(Brand.indigo)
+                ProgressView(value: Double(reviewedCount), total: Double(reviewedCount + queue.count)).tint(Brand.teal)
                 ScrollView {
                     card(key)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -158,7 +158,7 @@ struct StatsPanel: View {
                             let count = progress.data.activity[ProgressStore.dayString(date)] ?? 0
                             RoundedRectangle(cornerRadius: 3)
                                 .fill(date > today ? Color.clear : (count == 0 ? Color(uiColor: .tertiarySystemFill) :
-                                        Brand.indigo.opacity(0.3 + 0.7 * Double(count) / Double(maxCount))))
+                                        Brand.teal.opacity(0.3 + 0.7 * Double(count) / Double(maxCount))))
                                 .frame(width: 14, height: 14)
                         }
                     }

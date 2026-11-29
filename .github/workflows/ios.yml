@@ -1,4 +1,4 @@
-name: iOS IPA
+name: iOS IPA (ComputerCyantist)
 
 on:
   push:
@@ -69,16 +69,16 @@ jobs:
         run: grep -E -A3 "error:" build.log | head -300 || true
       - name: Package IPA
         run: |
-          APP=build/Build/Products/Release-iphoneos/Offleet.app
+          APP=build/Build/Products/Release-iphoneos/ComputerCyantist.app
           test -d "$APP"
           rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
-          zip -qry Offleet.ipa Payload
-          ls -lh Offleet.ipa
-          shasum -a 256 Offleet.ipa
+          zip -qry ComputerCyantist.ipa Payload
+          ls -lh ComputerCyantist.ipa
+          shasum -a 256 ComputerCyantist.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: Offleet-ipa
-          path: Offleet.ipa
+          name: ComputerCyantist-ipa
+          path: ComputerCyantist.ipa
           retention-days: 30
       - uses: actions/upload-artifact@v4
         if: failure()

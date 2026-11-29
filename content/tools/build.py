@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import copy
 import importlib
 import json
@@ -538,7 +539,81 @@ def export_problem(p):
         if jn:
             ea["jn"] = jn
         out["approaches"].append(ea)
+    if p["category"] in ALGO_CATEGORIES:
+        out["judge"] = judge_spec(p)
     return out
+
+
+def judge_spec(p):
+    """What the in-app IDE needs to run code against this problem: signature info, every test, starter code."""
+    first = p["approaches"][0]
+    py = first.get("py_disp", "")
+    java = first.get("java_disp", "")
+    spec = {
+        "design": p["design"], "check": p.get("check", "exact"), "out": p.get("out", "ret"),
+        "cycle": bool(p.get("cycle")), "examples": len(p.get("examples", [])),
+        "tests": [[copy.deepcopy(a), copy.deepcopy(e)] for a, e in p["_tests"]],
+    }
+    if not p["design"]:
+        spec.update({"method": p["method"], "jret": p["jret"], "jtypes": p["jtypes"], "pnames": p["pnames"],
+                     "entry": entry_name(py) if py else None})
+    spec["starter"] = {"python": py_starter(p, py), "java": java_starter(p, java)}
+    return spec
+
+
+def py_starter(p, py):
+    tree = ast.parse(py)
+    if p["design"]:
+        cls = p["_tests"][0][0][0][0]
+        node = next((n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == cls), None)
+        if node is None:
+            raise AuthoringError(f"{p['id']}: no class {cls} in the Python reference")
+        lines = py.split("\n")
+        out = [lines[node.lineno - 1]]
+        wanted = {"__init__"} | set(p["_tests"][0][0][0][1:])
+        for t in p["_tests"]:
+            wanted |= set(t[0][0][1:])
+        for f in node.body:
+            if isinstance(f, ast.FunctionDef) and f.name in wanted:
+                out += ["", lines[f.lineno - 1], "        pass"]
+        return "\n".join(out) + "\n"
+    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef))
+    header = "\n".join(py.split("\n")[fn.lineno - 1:fn.body[0].lineno - 1]).rstrip()
+    return header + "\n    pass\n"
+
+
+JAVA_HEADER = r"^(\s{4})((?:public |protected |private )?(?:static )?(?:final )?(?:<[^>]+> )?[\w<>\[\],.? ]*?\b%s\s*\([^)]*\))\s*(?:throws [\w., ]+)?\{"
+
+
+def java_starter(p, java):
+    if p["design"]:
+        cls = p["_tests"][0][0][0][0]
+        m = re.search(r"^((?:public |final |abstract )*class\s+%s\b[^{]*)\{" % re.escape(cls), java, re.M)
+        if not m:
+            raise AuthoringError(f"{p['id']}: no class {cls} in the Java reference")
+        body = java[m.end():]
+        names = []
+        for t in p["_tests"]:
+            for op in t[0][0][1:]:
+                if op not in names:
+                    names.append(op)
+        parts = []
+        ctor = re.search(JAVA_HEADER % re.escape(cls), body, re.M)
+        if ctor:
+            parts.append(f"    {ctor.group(2).strip()} {{\n        \n    }}")
+        found = []
+        for n in names:
+            h = re.search(JAVA_HEADER % re.escape(n), body, re.M)
+            if not h:
+                raise AuthoringError(f"{p['id']}: no method {n} in the Java reference")
+            found.append(h)
+        for h in sorted(found, key=lambda x: x.start()):
+            parts.append(f"    {h.group(2).strip()} {{\n        \n    }}")
+        return f"{m.group(1).strip()} {{\n" + "\n\n".join(parts) + "\n}\n"
+    h = re.search(r"class\s+Solution\b[^{]*\{.*?" + JAVA_HEADER[1:] % re.escape(p["method"]), java, re.S | re.M)
+    if not h:
+        raise AuthoringError(f"{p['id']}: no method {p['method']} in the Java reference")
+    return f"class Solution {{\n    {h.group(2).strip()} {{\n        \n    }}\n}}\n"
 
 
 def _design_in(args):
@@ -608,7 +683,7 @@ def export_books(problems, reviewer):
     books = []
     hand = [c for c in dsl.CHAPTERS if c["book"] == "handbook"]
     if hand:
-        books.append({"id": "handbook", "title": "The Patterns Handbook", "author": "Offleet",
+        books.append({"id": "handbook", "title": "The Patterns Handbook", "author": "ComputerCyantist",
                       "blurb": "Every interview pattern explained from zero, in plain words.",
                       "icon": "book.closed", "color": "#7C3AED",
                       "chapters": [{"id": c.get("id") or f"hb{i}", "title": c["title"], "paras": para_objs(c["text"])}
@@ -624,14 +699,14 @@ def export_books(problems, reviewer):
 
     algo = [p for p in problems if p["category"] in ALGO_CATEGORIES]
     if algo:
-        books.append({"id": "walkthroughs", "title": "Problem Walkthroughs", "author": "Offleet",
+        books.append({"id": "walkthroughs", "title": "Problem Walkthroughs", "author": "ComputerCyantist",
                       "blurb": "Listen to every problem and its solution ideas, hands-free.",
                       "icon": "headphones", "color": "#0891B2", "chapters": [problem_chapter(p) for p in algo]})
     for cat, title, color, icon in (("spring-boot", "Spring Boot Essentials", "#6DB33F", "leaf"),
                                     ("angular", "Angular Essentials", "#DD0031", "a.circle")):
         ps = [p for p in problems if p["category"] == cat]
         if ps:
-            books.append({"id": cat, "title": title, "author": "Offleet", "blurb": f"Hands-on {title.split()[0]} lessons as audio.",
+            books.append({"id": cat, "title": title, "author": "ComputerCyantist", "blurb": f"Hands-on {title.split()[0]} lessons as audio.",
                           "icon": icon, "color": color, "chapters": [problem_chapter(p) for p in ps]})
     for s in reviewer["subjects"]:
         chapters = []
@@ -640,7 +715,7 @@ def export_books(problems, reviewer):
             for b in u["bites"]:
                 paras.append({"t": b["title"] + ": " + b["tldr"], "s": b["say"]})
             chapters.append({"id": f"{s['id']}-{len(chapters) + 1}", "title": u["title"], "paras": paras})
-        books.append({"id": f"rev-{s['id']}", "title": f"{s['title']} Reviewer", "author": "Offleet",
+        books.append({"id": f"rev-{s['id']}", "title": f"{s['title']} Reviewer", "author": "ComputerCyantist",
                       "blurb": s["blurb"], "icon": s["icon"], "color": s["color"], "chapters": chapters})
     return {"books": books}
 

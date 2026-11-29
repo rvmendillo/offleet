@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Boots an iPhone simulator, installs the Debug simulator build and captures screenshots of key screens.
 set -euo pipefail
-APP=simbuild/Build/Products/Debug-iphonesimulator/Offleet.app
-BUNDLE=app.offleet.ios
+APP=simbuild/Build/Products/Debug-iphonesimulator/ComputerCyantist.app
+BUNDLE=com.computercyantist.app
 UDID=$(xcrun simctl list devices available -j | python3 -c "
 import json, sys
 d = json.load(sys.stdin)['devices']

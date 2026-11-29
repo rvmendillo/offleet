@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/brand/banner.png" alt="offleet — interview prep that works offline" width="720"></p>
+<p align="center"><img src="docs/brand/banner.png" alt="ComputerCyantist — interview prep that works offline" width="720"></p>
 
-# Offleet
+# ComputerCyantist
 
 **Offline coding-interview prep for iPhone and iPad**, built for software engineers moving into **AI engineering** or
 **senior** roles. Every problem comes with an animated, narrated walkthrough. There's also an audiobook mode,
@@ -32,12 +32,12 @@ for (int right = 0; right < nums.length; right++) {
 return minLen <= nums.length ? minLen : 0;
 ```
 
-All problem statements, explanations, lessons and illustrations are original. Offleet isn't affiliated with any
+All problem statements, explanations, lessons and illustrations are original. ComputerCyantist isn't affiliated with any
 coding-interview website.
 
 ## Installing the IPA
 
-CI builds an **unsigned** `Offleet.ipa` (GitHub Actions → *iOS IPA* → artifact `Offleet-ipa`). iOS only installs
+CI builds an **unsigned** `ComputerCyantist.ipa` (GitHub Actions → *iOS IPA* → artifact `ComputerCyantist-ipa`). iOS only installs
 signed apps, so sign it with one of these:
 
 - **Sideloadly** (macOS/Windows) or **AltStore / SideStore**: drop in the IPA and sign in with your Apple ID.
@@ -48,7 +48,7 @@ signed apps, so sign it with one of these:
   and run on your device.
 
 For the most natural narration, download an *Enhanced* or *Premium* English voice in iOS Settings → Accessibility →
-Spoken Content → Voices. Offleet picks it up automatically, and you can choose a voice in **Me → Voice**.
+Spoken Content → Voices. ComputerCyantist picks it up automatically, and you can choose a voice in **Me → Voice**.
 
 ## Project layout
 

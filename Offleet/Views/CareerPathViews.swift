@@ -40,7 +40,7 @@ struct CareerPathCard: View {
         .frame(width: 260, height: 170)
         .background(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(LinearGradient(colors: [color, Brand.indigo, Brand.ink.opacity(0.9)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .fill(LinearGradient(colors: [color, Brand.teal, Brand.ink.opacity(0.9)], startPoint: .topLeading, endPoint: .bottomTrailing))
         )
         .overlay(alignment: .bottomTrailing) {
             LogoMark(size: 34).opacity(0.25).padding(10)

@@ -72,16 +72,12 @@ struct SplashView: View {
 
     var body: some View {
         ZStack {
-            Brand.ink.ignoresSafeArea()
+            Brand.navy.ignoresSafeArea()
             VStack(spacing: 18) {
-                LogoMark(size: 110)
+                LogoMark(size: 120)
                     .scaleEffect(pulse ? 1.04 : 0.96)
                     .animation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true), value: pulse)
-                HStack(spacing: 0) {
-                    Text("off").foregroundStyle(.white)
-                    Text("leet").foregroundStyle(Brand.gradient)
-                }
-                .font(.system(size: 40, weight: .heavy, design: .rounded))
+                BrandLockup(size: 42)
                 if let error {
                     Text(error).font(.footnote).foregroundStyle(.red).multilineTextAlignment(.center).padding()
                 } else {
@@ -100,7 +96,7 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Brand.ink, Brand.stage, Brand.indigo.opacity(0.6)], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [Brand.ink, Brand.navy, Brand.navyLight], startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
             VStack(spacing: 0) {
                 TabView(selection: $page) {
@@ -135,11 +131,7 @@ struct OnboardingView: View {
         VStack(spacing: 22) {
             Spacer()
             LogoTile(size: 110)
-            HStack(spacing: 0) {
-                Text("off").foregroundStyle(.white)
-                Text("leet").foregroundStyle(Brand.gradient)
-            }
-            .font(.system(size: 46, weight: .heavy, design: .rounded))
+            BrandLockup(size: 46)
             Text("Coding interview prep that works anywhere: on a plane, on the subway, with zero bars.")
                 .font(.title3).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.85))
                 .padding(.horizontal, 28)

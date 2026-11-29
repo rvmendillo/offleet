@@ -44,7 +44,7 @@ struct SettingsView: View {
                                 } label: {
                                     VStack(spacing: 6) {
                                         PresenterView(presenter: p, size: 70, owner: "preview")
-                                            .overlay(Circle().stroke(settings.presenterId == p.id ? Brand.indigo : Color.clear, lineWidth: 3))
+                                            .overlay(Circle().stroke(settings.presenterId == p.id ? Brand.teal : Color.clear, lineWidth: 3))
                                         Text(p.name).font(.caption.weight(.bold))
                                         Text(p.tagline).font(.system(size: 9)).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(width: 84)
                                     }
@@ -88,7 +88,7 @@ struct SettingsView: View {
 
                 Section {
                     Label("Everything works offline: problems, tutorials, audiobooks and reviewers are stored inside the app.", systemImage: "wifi.slash")
-                    Label("For the most natural voice, download an Enhanced or Premium English voice in iPhone Settings › Accessibility › Spoken Content › Voices. Offleet picks it up automatically.", systemImage: "arrow.down.circle")
+                    Label("For the most natural voice, download an Enhanced or Premium English voice in iPhone Settings › Accessibility › Spoken Content › Voices. ComputerCyantist picks it up automatically.", systemImage: "arrow.down.circle")
                 } header: {
                     Text("Voices & offline use")
                 }
@@ -103,7 +103,7 @@ struct SettingsView: View {
                 Section {
                     Button("Reset all progress", role: .destructive) { confirmReset = true }
                 } footer: {
-                    Text("Offleet \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"). Original problems, explanations and illustrations. Not affiliated with any coding-interview website.")
+                    Text("ComputerCyantist \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"). Original problems, explanations and illustrations. Not affiliated with any coding-interview website.")
                 }
             }
             .navigationTitle("Me")
@@ -135,7 +135,7 @@ struct VoicePicker: View {
                     HStack {
                         Text("Automatic (best for \(settings.presenter.name))")
                         Spacer()
-                        if settings.voiceId.isEmpty { Image(systemName: "checkmark").foregroundStyle(Brand.indigo) }
+                        if settings.voiceId.isEmpty { Image(systemName: "checkmark").foregroundStyle(Brand.teal) }
                     }
                 }
             }
@@ -153,7 +153,7 @@ struct VoicePicker: View {
                             }
                         }
                         Spacer()
-                        if settings.voiceId == v.identifier { Image(systemName: "checkmark").foregroundStyle(Brand.indigo) }
+                        if settings.voiceId == v.identifier { Image(systemName: "checkmark").foregroundStyle(Brand.teal) }
                     }
                 }
             }

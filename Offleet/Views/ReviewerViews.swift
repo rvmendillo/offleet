@@ -240,7 +240,7 @@ struct BiteDetailView: View {
                     }
                     if let tip = b.tip {
                         Label { Text(tip).fixedSize(horizontal: false, vertical: true) } icon: {
-                            Image(systemName: "brain.head.profile").foregroundStyle(Brand.violet)
+                            Image(systemName: "brain.head.profile").foregroundStyle(Brand.blue)
                         }
                         .font(.subheadline)
                         .card()
@@ -254,7 +254,7 @@ struct BiteDetailView: View {
                                   systemImage: progress.isLearned(b.id) ? "checkmark.seal.fill" : "seal")
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(progress.isLearned(b.id) ? Brand.mint : Brand.indigo)
+                        .tint(progress.isLearned(b.id) ? Brand.mint : Brand.teal)
                         Spacer()
                         Button { go(all, idx - 1) } label: { Image(systemName: "chevron.left") }
                             .buttonStyle(.bordered).disabled(idx == 0)
@@ -365,7 +365,7 @@ struct FlashcardsView: View {
 
     var body: some View {
         let s = content.subject(subjectId)
-        let color = Color(hex: s?.color ?? "#4F46E5")
+        let color = Color(hex: s?.color ?? "#0A7A8C")
         TabView {
             ForEach(shuffled) { b in
                 VStack(spacing: 16) {
@@ -437,7 +437,7 @@ struct QuizView: View {
             } else {
                 let b = questions[index]
                 if let q = b.quiz {
-                    ProgressView(value: Double(index), total: Double(questions.count)).tint(Brand.indigo)
+                    ProgressView(value: Double(index), total: Double(questions.count)).tint(Brand.teal)
                     Text(b.title).font(.caption.weight(.bold)).foregroundStyle(.secondary)
                     Text(q.q).font(.title3.weight(.semibold)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                     ForEach(Array(q.opts.enumerated()), id: \.offset) { i, opt in

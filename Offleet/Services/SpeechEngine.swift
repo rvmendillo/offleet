@@ -20,11 +20,11 @@ struct Presenter: Identifiable, Hashable {
 
     static let all: [Presenter] = [
         Presenter(id: "mira", name: "Mira", tagline: "Calm, clear and patient", skin: Color(hex: "#F2C6A0"),
-                  hair: Color(hex: "#3B2416"), shirt: Brand.indigo, style: .bob, glasses: false, pitch: 1.05, prefersFemaleVoice: true),
+                  hair: Color(hex: "#3B2416"), shirt: Brand.tealSolid, style: .bob, glasses: false, pitch: 1.05, prefersFemaleVoice: true),
         Presenter(id: "theo", name: "Theo", tagline: "Upbeat and to the point", skin: Color(hex: "#C68B5E"),
                   hair: Color(hex: "#1B1B1F"), shirt: Brand.cyan, style: .short, glasses: true, pitch: 0.95, prefersFemaleVoice: false),
         Presenter(id: "ada", name: "Ada", tagline: "Loves math and proofs", skin: Color(hex: "#8D5A3B"),
-                  hair: Color(hex: "#111014"), shirt: Brand.violet, style: .curly, glasses: true, pitch: 1.0, prefersFemaleVoice: true),
+                  hair: Color(hex: "#111014"), shirt: Brand.blueSolid, style: .curly, glasses: true, pitch: 1.0, prefersFemaleVoice: true),
         Presenter(id: "kai", name: "Kai", tagline: "Explains it like a friend", skin: Color(hex: "#E9B98F"),
                   hair: Color(hex: "#5A3A22"), shirt: Color(hex: "#0F766E"), style: .bun, glasses: false, pitch: 1.0, prefersFemaleVoice: false),
     ]

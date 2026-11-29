@@ -16,6 +16,7 @@ export function parse(src, opts = {}) {
 class Parser {
   constructor(src, opts = {}) {
     this.stub = !!opts.stub;
+    this.opts = opts;
     this.src = src;
     this.toks = lex(src);
     this.i = 0;
@@ -493,7 +494,7 @@ class Parser {
       }
     }
     const e = this.expression();
-    if (!isStatementExpr(e)) throw new CompileError("not a statement", e.p, e.e);
+    if (!isStatementExpr(e) && !this.opts.anyExprStmt) throw new CompileError("not a statement", e.p, e.e);
     this.expect(";");
     return { k: "ExprStmt", expr: e, p: start, e: this.toks[this.i - 1].e };
   }
@@ -527,7 +528,7 @@ class Parser {
       if (!this.is(";")) {
         do {
           const ex = this.expression();
-          if (!isStatementExpr(ex)) throw new CompileError("not a statement", ex.p, ex.e);
+          if (!isStatementExpr(ex) && !this.opts.anyExprStmt) throw new CompileError("not a statement", ex.p, ex.e);
           init.push({ k: "ExprStmt", expr: ex, p: ex.p, e: ex.e });
         } while (this.accept(","));
       }
@@ -539,7 +540,7 @@ class Parser {
     if (!this.is(")")) {
       do {
         const ex = this.expression();
-        if (!isStatementExpr(ex)) throw new CompileError("not a statement", ex.p, ex.e);
+        if (!isStatementExpr(ex) && !this.opts.anyExprStmt) throw new CompileError("not a statement", ex.p, ex.e);
         update.push(ex);
       } while (this.accept(","));
     }

@@ -1,20 +1,29 @@
 import SwiftUI
 
-/// Offleet brand system: palette, gradients, type and the logo mark.
+/// ComputerCyantist brand system: palette, gradients, type and the logo mark.
+/// Navy and cyan come from the ComputerCyantist logo; the mark is drawn from BrandMarkGeometry.
 enum Brand {
-    static let violet = Color(hex: "#6D28D9")
-    static let indigo = Color(hex: "#4F46E5")
-    static let cyan = Color(hex: "#0891B2")
-    static let aqua = Color(hex: "#67E8F9")
+    static let navy = Color(hex: "#061842")
+    static let navyDeep = Color(hex: "#030F2B")
+    static let navyLight = Color(hex: "#133A73")
+    /// The logo's brain colour. Reads best on navy and other dark surfaces.
+    static let cyan = Color(hex: "#7EDAE2")
+    static let tealSolid = Color(hex: "#0E8C9B")
+    static let blueSolid = Color(hex: "#2D5BC4")
+    /// Main accent: deep teal on light backgrounds, logo cyan in dark mode.
+    static let teal = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: 0x7EDAE2) : UIColor(hex: 0x0A7A8C) })
+    /// Secondary accent: navy blue on light backgrounds, soft blue in dark mode.
+    static let blue = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: 0x8EB1FF) : UIColor(hex: 0x1E4FB8) })
+    static let aqua = Color(hex: "#7EDAE2")
     static let amber = Color(hex: "#FBBF24")
     static let mint = Color(hex: "#34D399")
     static let rose = Color(hex: "#FB7185")
-    static let ink = Color(hex: "#0B1026")
-    static let inkSoft = Color(hex: "#141B3A")
-    static let stage = Color(hex: "#0E1430")
+    static let ink = navyDeep
+    static let inkSoft = Color(hex: "#0A1F4A")
+    static let stage = navy
 
-    static let gradient = LinearGradient(colors: [violet, indigo, cyan], startPoint: .topLeading, endPoint: .bottomTrailing)
-    static let softGradient = LinearGradient(colors: [violet.opacity(0.18), cyan.opacity(0.14)], startPoint: .topLeading, endPoint: .bottomTrailing)
+    static let gradient = LinearGradient(colors: [navy, navyLight, Color(hex: "#0A7A8C")], startPoint: .topLeading, endPoint: .bottomTrailing)
+    static let softGradient = LinearGradient(colors: [Color(hex: "#0A7A8C").opacity(0.16), navyLight.opacity(0.14)], startPoint: .topLeading, endPoint: .bottomTrailing)
     static let warm = LinearGradient(colors: [amber, Color(hex: "#F97316")], startPoint: .topLeading, endPoint: .bottomTrailing)
 
     static func difficultyColor(_ d: String) -> Color {
@@ -67,60 +76,106 @@ extension Color {
     }
 }
 
+extension UIColor {
+    convenience init(hex: UInt32) {
+        self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+    }
+}
+
 extension Font {
     static func brand(_ size: CGFloat, _ weight: Font.Weight = .bold) -> Font {
         .system(size: size, weight: weight, design: .rounded)
     }
 }
 
-/// The Offleet mark: two pointer arcs around the amber "window" pill.
+/// The ComputerCyantist mark: a brain whose hemispheres are wired with circuit traces.
+/// Traces are cut out of the shape, so it works on any background.
 struct LogoMark: View {
     var size: CGFloat = 64
-    var left: Color = .white
-    var right: Color = Brand.aqua
-    var pill: Color = Brand.amber
+    var color: Color = Brand.cyan
 
     var body: some View {
-        let w = size * 0.17
-        ZStack {
-            Circle()
-                .trim(from: 0, to: 124.0 / 360.0)
-                .stroke(left, style: StrokeStyle(lineWidth: w, lineCap: .round))
-                .rotationEffect(.degrees(118))
-            Circle()
-                .trim(from: 0, to: 124.0 / 360.0)
-                .stroke(right, style: StrokeStyle(lineWidth: w, lineCap: .round))
-                .rotationEffect(.degrees(-62))
-            Capsule()
-                .fill(pill)
-                .frame(width: size * 0.46, height: size * 0.16)
+        Canvas { ctx, sz in
+            let k = sz.width / 100
+            let g = BrandMarkGeometry.self
+            ctx.drawLayer { layer in
+                for mirrored in [false, true] {
+                    var lobes = Path()
+                    for (x, y, r) in g.lobes {
+                        let cx = mirrored ? 100 - x : x
+                        lobes.addEllipse(in: CGRect(x: (cx - r) * k, y: (y - r) * k, width: 2 * r * k, height: 2 * r * k))
+                    }
+                    let clip = mirrored
+                        ? CGRect(x: (50 + g.gap) * k, y: 0, width: (50 - g.gap) * k, height: sz.height)
+                        : CGRect(x: 0, y: 0, width: (50 - g.gap) * k, height: sz.height)
+                    layer.drawLayer { half in
+                        half.clip(to: Path(clip))
+                        half.fill(lobes, with: .color(color))
+                    }
+                }
+                var traces = Path(), pads = Path()
+                for t in g.traces {
+                    for mirrored in [false, true] {
+                        let pts = t.map { CGPoint(x: (mirrored ? 100 - $0.x : $0.x) * k, y: $0.y * k) }
+                        traces.addLines(pts)
+                        if let end = pts.last {
+                            let r = g.pad * k
+                            pads.addEllipse(in: CGRect(x: end.x - r, y: end.y - r, width: 2 * r, height: 2 * r))
+                        }
+                    }
+                }
+                layer.blendMode = .destinationOut
+                layer.stroke(traces, with: .color(.black), style: StrokeStyle(lineWidth: g.stroke * k, lineCap: .butt, lineJoin: .round))
+                layer.fill(pads, with: .color(.black))
+            }
         }
-        .padding(w / 2)
         .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }
 
-/// App-icon style tile with the gradient background.
+/// App-icon style tile: navy with a soft glow behind the mark.
 struct LogoTile: View {
     var size: CGFloat = 72
     var body: some View {
         RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
-            .fill(Brand.gradient)
+            .fill(RadialGradient(colors: [Brand.navyLight, Brand.navy], center: UnitPoint(x: 0.5, y: 0.42), startRadius: 0, endRadius: size * 0.62))
             .frame(width: size, height: size)
-            .overlay(LogoMark(size: size * 0.6))
-            .shadow(color: Brand.violet.opacity(0.35), radius: size * 0.12, y: size * 0.06)
+            .overlay(LogoMark(size: size * 0.66))
+            .shadow(color: Brand.navy.opacity(0.35), radius: size * 0.12, y: size * 0.06)
     }
 }
 
-/// "offleet" wordmark with the gradient on "leet".
+/// One-line "ComputerCyantist" wordmark.
 struct Wordmark: View {
     var size: CGFloat = 34
     var body: some View {
         HStack(spacing: 0) {
-            Text("off").foregroundStyle(.primary)
-            Text("leet").foregroundStyle(Brand.gradient)
+            Text("Computer").foregroundStyle(.primary)
+            Text("Cyantist").foregroundStyle(Brand.teal)
         }
         .font(.system(size: size, weight: .heavy, design: .rounded))
-        .accessibilityLabel("Offleet")
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("ComputerCyantist")
+    }
+}
+
+/// The logo's stacked lockup: "computer" over a letter-spaced "CYANTIST", for dark surfaces.
+struct BrandLockup: View {
+    var size: CGFloat = 44
+    var body: some View {
+        VStack(spacing: size * 0.08) {
+            Text("computer")
+                .font(.system(size: size, weight: .bold, design: .rounded))
+                .foregroundStyle(.white)
+            Text("CYANTIST")
+                .font(.system(size: size * 0.27, weight: .semibold, design: .rounded))
+                .tracking(size * 0.13)
+                .foregroundStyle(Brand.cyan)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("ComputerCyantist")
     }
 }

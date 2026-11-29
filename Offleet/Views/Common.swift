@@ -93,7 +93,7 @@ struct Chip: View {
 
 struct ProgressRing: View {
     let value: Double
-    var color: Color = Brand.indigo
+    var color: Color = Brand.teal
     var lineWidth: CGFloat = 6
     var body: some View {
         ZStack {
