@@ -25,6 +25,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Feedback
+import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material3.AlertDialog
@@ -163,6 +164,9 @@ fun MeScreen(nav: NavHostController) {
                     Intent(Intent.ACTION_VIEW, "https://play.google.com/store/apps/details?id=${context.packageName}".toUri())
                 }
                 runCatching { context.startActivity(intent) }
+            }
+            SettingRow("Privacy policy", "What the app and its ads collect", Icons.Filled.Policy) {
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, BuildConfig.PRIVACY_URL.toUri())) }
             }
             TextButton(onClick = { confirmReset = true }) { Text("Reset all progress", color = MaterialTheme.colorScheme.error) }
         }

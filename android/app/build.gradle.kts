@@ -21,6 +21,7 @@ val admobAppId = setting("ccAdmobAppId", "ADMOB_ANDROID_APP_ID") ?: "ca-app-pub-
 val admobBannerId = setting("ccAdmobBannerId", "ADMOB_ANDROID_BANNER_ID") ?: "ca-app-pub-3940256099942544/9214589741"
 val admobInterstitialId = setting("ccAdmobInterstitialId", "ADMOB_ANDROID_INTERSTITIAL_ID") ?: "ca-app-pub-3940256099942544/1033173712"
 val feedbackEmail = setting("ccFeedbackEmail", "CC_FEEDBACK_EMAIL") ?: ""
+val privacyUrl = setting("ccPrivacyUrl", "CC_PRIVACY_URL") ?: "https://rvmendillo.github.io/offleet/privacy.html"
 val uploadKeystore = setting("ccUploadKeystore", "CC_UPLOAD_KEYSTORE")
 
 android {
@@ -37,6 +38,7 @@ android {
         buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitialId\"")
         buildConfigField("String", "FEEDBACK_EMAIL", "\"$feedbackEmail\"")
+        buildConfigField("String", "PRIVACY_URL", "\"$privacyUrl\"")
         // CI launch extras (open a screen, run the self-test): off in the Play build
         buildConfigField("Boolean", "TEST_HOOKS", "false")
     }
@@ -164,6 +166,8 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-ads:25.5.0")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
+    // The ads SDK asks for WorkManager 2.7 and Room 2.2, whose keep rules predate R8 full mode: use current ones
+    implementation("androidx.work:work-runtime:2.11.2")
 
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 

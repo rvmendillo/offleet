@@ -18,6 +18,7 @@ echo "Android API $SDK"
 adb shell dumpsys webviewupdate 2>/dev/null | grep -iE "current webview package|versionName" | head -3 || true
 adb shell settings put global window_animation_scale 0 >/dev/null 2>&1 || true
 adb logcat -G 16M >/dev/null 2>&1 || true
+adb logcat -b all -c >/dev/null 2>&1 || true
 STATUS=0
 
 launch() { adb shell am force-stop "$PKG"; adb shell am start -W -n "$PKG/$ACT" "$@" >/dev/null; }
@@ -28,6 +29,7 @@ if [ "$SELFTEST" = "true" ]; then
   done=""
   for _ in $(seq 1 240); do
     if adb logcat -d -s CC-SELFTEST:I | grep -q "CC-SELFTEST: done"; then done=1; break; fi
+    if adb logcat -d -b crash 2>/dev/null | grep -q "Process: $PKG"; then echo "the app crashed during the self-test"; break; fi
     sleep 5
   done
   adb exec-out screencap -p > "$OUT/00-selftest.png" || true
@@ -68,8 +70,9 @@ done < scripts/ci/android_screens.txt
 adb shell cmd uimode night no >/dev/null 2>&1 || true
 
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null || true
-if grep -A 3 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -q "Process: $PKG"; then
-  echo "The app crashed:"; grep -A 30 "FATAL EXCEPTION" "$OUT/logcat.txt" | head -80
+adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null || true
+if grep -A 3 "FATAL EXCEPTION" "$OUT/logcat.txt" "$OUT/crash.txt" | grep -q "Process: $PKG"; then
+  echo "The app crashed:"; grep -h -A 30 "FATAL EXCEPTION" "$OUT/crash.txt" "$OUT/logcat.txt" | head -80
   STATUS=1
 fi
 exit $STATUS

@@ -110,6 +110,7 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Link("Privacy policy", destination: URL(string: "https://rvmendillo.github.io/offleet/privacy.html")!)
                     Button("Reset all progress", role: .destructive) { confirmReset = true }
                 } footer: {
                     Text("ComputerCyantist \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"). Original problems, explanations and illustrations. Not affiliated with any coding-interview website.")
