@@ -1,0 +1,25 @@
+# name  am-start extras   (one screenshot per line; "dark" switches the rest to dark mode; "wait N" sets the settle time)
+01-home --es uiScreen home
+02-practice --es uiScreen practice
+03-learn --es uiScreen learn
+04-path-ai --es uiScreen path --es uiPath ai-engineer
+06-mock --es uiScreen mock
+07-bite-flow --es uiScreen bite --es uiBite sd-rag-assistant
+09-tutorial-user-template --es uiScreen tutorial --es uiProblem shortest-sum-at-least --es uiFrame 14 --es uiLang java
+10-tutorial-tree --es uiScreen tutorial --es uiProblem tree-diameter --es uiFrame 9
+11-tutorial-grid --es uiScreen tutorial --es uiProblem count-islands --es uiFrame 7
+13-tutorial-graph --es uiScreen tutorial --es uiProblem can-finish-courses --es uiFrame 9
+16-problem-spring --es uiScreen problem --es uiProblem sb-rate-limit-filter
+17-problem-ai --es uiScreen problem --es uiProblem chunk-with-overlap
+18-listen --es uiScreen listen
+19-nowplaying --es uiScreen nowplaying --es uiBook handbook
+20-me --es uiScreen me
+21-review --es uiScreen review
+wait 9
+25-ide --es uiScreen ide --es uiProblem pair-sum-sorted --es uiLang java
+27-playground --es uiScreen playground
+wait 4
+26-interview --es uiScreen interview --es uiProblem pair-sum-sorted
+dark
+22-home-dark --es uiScreen home --es uiDark 1
+23-tutorial-dark --es uiScreen tutorial --es uiProblem window-maximums --es uiFrame 12 --es uiDark 1

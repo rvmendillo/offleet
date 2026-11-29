@@ -14,3 +14,11 @@ __pycache__/
 content/.build/
 /Offleet/Resources/Web/
 /android/app/src/main/assets/web/
+# Android
+/android/local.properties
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/.kotlin/
+*.jks
+*.keystore

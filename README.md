@@ -2,9 +2,10 @@
 
 # ComputerCyantist
 
-**Offline coding-interview prep for iPhone and iPad**, built for software engineers moving into **AI engineering** or
-**senior** roles. Every problem comes with an animated, narrated walkthrough. There's also an audiobook mode,
-bite-sized spoken reviewers and career roadmaps. Nothing needs a network connection.
+**Offline coding-interview prep for iPhone, iPad and Android**, built for software engineers moving into
+**AI engineering** or **senior** roles. Every problem comes with an animated, narrated walkthrough, a real code editor
+with tests and a spoken mock interview. There's also an audiobook mode, bite-sized spoken reviewers and career
+roadmaps. Nothing needs a network connection except the ads that keep it free.
 
 ## What's inside
 
@@ -17,6 +18,8 @@ bite-sized spoken reviewers and career roadmaps. Nothing needs a network connect
 | **Audiobooks** | 12 books: *The Patterns Handbook*, problem walkthroughs, Spring Boot, Angular and every reviewer subject. Background playback, lock-screen controls, sleep timer, speed control, resume |
 | **Reviewers (155 bites)** | Computer Science, Artificial Intelligence, Advanced Mathematics, Calculus, AI Engineering (LLMs, RAG, agents, evals), System Design (with architecture flow diagrams), Senior Engineer Playbook, Interview Cheat Sheets. Each bite has a spoken explanation, a formula, an example, a memory tip and a quiz question |
 | **Career paths** | *Software Engineer → AI Engineer*, *Software Engineer → Senior Engineer*, *30-Day Interview Sprint*: staged roadmaps mixing problems, bites, mocks and audiobooks, with progress tracking |
+| **Code editor** | An IntelliJ-style editor for Java and Python: type-aware autocomplete, parameter info, live errors, live templates, Darcula and Light themes, a symbol bar. Run the examples or submit against every test, on the device: Java through a bundled Java engine, Python through real CPython (Pyodide/WebAssembly), with time limits and readable tracebacks. A playground for anything else |
+| **Spoken mock interviews** | The interviewer reads the problem, answers clarifying questions, listens to your approach (speech recognition, on-device where supported, or typing), watches your runs in the editor, asks for the complexity and scores communication, problem solving, coding and complexity |
 | **Practice tools** | Timed mock interviews (with an interview-flow checklist, progressive hints, a scratchpad and self-grading), spaced-repetition review queue, pattern quiz, flashcards, notes per problem, an activity heatmap and stats |
 
 The sliding-window solutions follow this template, which every walkthrough uses:
@@ -34,6 +37,26 @@ return minLen <= nums.length ? minLen : 0;
 
 All problem statements, explanations, lessons and illustrations are original. ComputerCyantist isn't affiliated with any
 coding-interview website.
+
+## Android
+
+The Android app (`android/`, Kotlin + Jetpack Compose) has the same features. It targets Android 17 (API 37) and runs
+on Android 7.0 (API 24) and newer.
+
+- **Testers**: install through the Google Play closed test (see [docs/PLAY_STORE.md](docs/PLAY_STORE.md)).
+- **Sideload**: the *Android* workflow artifact `ComputerCyantist-android` has a debug APK and a release-code
+  "staging" APK; `adb install app-staging.apk`.
+- **Build**: `cd web && npm ci && npm run build && cd ../android && ./gradlew :app:assembleDebug`
+  (JDK 17+, Android SDK with platform 37).
+
+CI runs unit tests and lint, then installs the minified build on an API 35 emulator, runs every reference solution
+through the in-app engines and takes screenshots, and smoke-tests it on an API 24 emulator.
+
+## Ads
+
+Google AdMob banners on the browse tabs and an occasional interstitial at natural breaks, after consent (UMP, and App
+Tracking Transparency on iOS). Builds use Google's test ads until you add your IDs: see [docs/ADS.md](docs/ADS.md).
+Privacy policy: [docs/privacy.html](docs/privacy.html).
 
 ## Installing the IPA
 
@@ -55,6 +78,8 @@ Spoken Content → Voices. ComputerCyantist picks it up automatically, and you c
 ```
 Offleet/                 SwiftUI app (iOS 17+): App, Brand, Models, Services, Views
 Offleet/Resources/       Asset catalog (icon, colours, artwork) + generated Content/ JSON bundle
+android/                 Android app (Kotlin, Compose): data, speech, audio, ads, ui/* screens, ui/ide (WebView editor)
+web/                     The shared editor: CodeMirror 6 IDE, Java engine (Java subset to JS), Pyodide judge, tests
 content/                 Authoring source (Python DSL) — see content/README.md
   problems/              Algorithm, AI-engineering and senior design problems (+ tutorial narration)
   frameworks/            Spring Boot and Angular exercises with code walkthroughs
@@ -63,9 +88,12 @@ content/                 Authoring source (Python DSL) — see content/README.md
   paths.py               Career paths
   tools/                 build.py, tracer.py, Java/Python verifiers, check_frameworks.py
 scripts/brand/           Icon and banner generator
-scripts/ci/              Simulator screenshot script
+scripts/ci/              Simulator and emulator self-test + screenshot scripts
+store/                   Google Play listing text, icon, feature graphic, screenshot tools
+docs/                    ADS.md, PLAY_STORE.md, privacy.html, brand assets
 Tools/ValidateContent.swift   CI check that the app's models decode the bundle
-.github/workflows/ios.yml     Content verification, unsigned IPA build, simulator screenshots
+.github/workflows/ios.yml     Content verification, editor engines + e2e, unsigned IPA, simulator self-test
+.github/workflows/android.yml Unit tests, lint, APKs + Play bundle, emulator self-test and screenshots
 ```
 
 ## Content pipeline
