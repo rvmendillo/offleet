@@ -29,6 +29,30 @@ jobs:
         run: |
           if [ -f content/tools/check_frameworks.py ]; then python3 content/tools/check_frameworks.py; fi
 
+  web:
+    name: IDE engines + editor (Node, JVM differential, Chromium e2e)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: web/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: npm ci
+      - name: Java engine, Python judge, completion
+        run: npm test
+      - name: Java engine vs the real JVM (differential + compile-error parity)
+        run: node test/diff_jvm.mjs
+      - name: IDE end-to-end in Chromium (includes every reference solution)
+        run: |
+          npm i --no-save playwright@1.59.1
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
   ipa:
     name: Build unsigned IPA
     runs-on: macos-15
@@ -42,6 +66,12 @@ jobs:
           swift --version
       - name: Install XcodeGen
         run: brew install xcodegen
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: web/package-lock.json }
+      - name: Build the IDE bundle (editor, Java engine, Python)
+        run: |
+          cd web && npm ci && npm run build
+          test -f ../Offleet/Resources/Web/index.html && test -f ../Offleet/Resources/Web/pyodide/pyodide.asm.wasm
       - name: Validate content decoding (Swift models)
         run: |
           if [ -f Tools/ValidateContent.swift ]; then
@@ -87,13 +117,17 @@ jobs:
           path: build.log
 
   screenshots:
-    name: Simulator screenshots
+    name: Simulator self-test + screenshots
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Install XcodeGen
         run: brew install xcodegen
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: web/package-lock.json }
+      - name: Build the IDE bundle
+        run: cd web && npm ci && npm run build
       - name: Build for the iOS Simulator
         run: |
           xcodegen generate
@@ -101,7 +135,10 @@ jobs:
           xcodebuild -project Offleet.xcodeproj -scheme Offleet -configuration Debug -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
             CODE_SIGNING_ALLOWED=NO build | tail -3
+      - name: Self-test every reference solution in the app's IDE engines
+        run: bash scripts/ci/selftest.sh
       - name: Capture screenshots
+        if: always()
         run: bash scripts/ci/screenshots.sh
       - uses: actions/upload-artifact@v4
         if: always()

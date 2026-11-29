@@ -29,13 +29,39 @@ struct Problem: Codable, Identifiable, Hashable {
     let hints: [String]
     let approaches: [Approach]
     let eli5: String?
+    /// Present for problems the in-app IDE can judge (the full spec is passed to the editor as raw JSON).
+    let judge: JudgeInfo?
 
     static func == (lhs: Problem, rhs: Problem) -> Bool { lhs.id == rhs.id }
+    var judgeTestCount: Int { judge?.testCount ?? 0 }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 
     var hasSlidingWindow: Bool { patterns.contains("sliding-window") }
     var hasTwoPointers: Bool { patterns.contains("two-pointers") || patterns.contains("fast-slow") }
     var isAlgorithm: Bool { ["algorithms", "ai-engineering", "system-design"].contains(cat) }
+}
+
+/// Just what Swift needs from a problem's judge spec: how many tests it has.
+struct JudgeInfo: Codable, Hashable {
+    let testCount: Int
+
+    enum CodingKeys: String, CodingKey { case tests, testCount }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        if let n = try? c.decode(Int.self, forKey: .testCount) {
+            testCount = n
+        } else {
+            // the cases themselves are only read by the web IDE
+            let tests = try c.nestedUnkeyedContainer(forKey: .tests)
+            testCount = tests.count ?? 0
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(testCount, forKey: .testCount)
+    }
 }
 
 struct Example: Codable, Hashable {

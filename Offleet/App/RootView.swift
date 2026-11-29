@@ -16,6 +16,8 @@ struct RootView: View {
             if !content.isLoaded {
                 SplashView(error: content.loadError)
                     .transition(.opacity)
+            } else if DebugLaunch.screen == "selftest" {
+                IDESelfTestView()
             } else if !settings.hasOnboarded {
                 OnboardingView()
                     .transition(.opacity)

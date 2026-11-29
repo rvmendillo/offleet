@@ -15,6 +15,8 @@ struct ProblemDetailView: View {
     @State private var launch: TutorialLaunch?
     @State private var revealed: Set<Int> = []
     @State private var showNotes = false
+    @State private var showIDE = false
+    @State private var showInterview = false
     @StateObject private var reader = ScriptReader(owner: "idea")
 
     var body: some View {
@@ -23,6 +25,7 @@ struct ProblemDetailView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     header(p)
                     watchCard(p)
+                    if p.isAlgorithm { codeCard(p) }
                     statement(p)
                     if !p.examples.isEmpty { examples(p) }
                     if !p.constraints.isEmpty { constraints(p) }
@@ -55,7 +58,19 @@ struct ProblemDetailView: View {
             .sheet(isPresented: $showNotes) {
                 NotesSheet(problem: p)
             }
+            .fullScreenCover(isPresented: $showIDE) {
+                CodeIDEView(problem: p, initialLanguage: lang)
+            }
+            .fullScreenCover(isPresented: $showInterview) {
+                InterviewSimView(problem: p, language: lang)
+            }
             .onAppear {
+                if DebugLaunch.screen == "ide", DebugLaunch.problem == p.id, !showIDE {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showIDE = true }
+                }
+                if DebugLaunch.screen == "interview", DebugLaunch.problem == p.id, !showInterview {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showInterview = true }
+                }
                 if DebugLaunch.screen == "tutorial", DebugLaunch.problem == p.id, launch == nil {
                     launch = TutorialLaunch(approachId: DebugLaunch.approach ?? p.approaches.first?.id ?? "a1")
                 }
@@ -121,6 +136,42 @@ struct ProblemDetailView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Watch the animated walkthrough")
+    }
+
+    private func codeCard(_ p: Problem) -> some View {
+        let solved = progress.isSolved(p.id)
+        return HStack(spacing: 10) {
+            Button { showIDE = true } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "chevron.left.forwardslash.chevron.right")
+                        .font(.title3.weight(.bold))
+                        .frame(width: 40, height: 40)
+                        .background(RoundedRectangle(cornerRadius: 11).fill(Brand.cyan.opacity(0.18)))
+                        .foregroundStyle(Brand.teal)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(solved ? "Code it again" : "Code it").font(.headline)
+                        Text("Editor with autocomplete · \(p.judgeTestCount) tests").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Open the code editor")
+            Button { showInterview = true } label: {
+                VStack(spacing: 4) {
+                    Image(systemName: "person.wave.2.fill").font(.title3)
+                    Text("Interview").font(.caption.weight(.bold))
+                }
+                .foregroundStyle(Brand.teal)
+                .frame(width: 84, height: 64)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Practice this problem as a spoken mock interview")
+        }
     }
 
     private func statement(_ p: Problem) -> some View {

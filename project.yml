@@ -20,9 +20,15 @@ targets:
       - path: Offleet
         excludes:
           - "Resources/Content"
+          - "Resources/Web"
       - path: Offleet/Resources/Content
         type: folder
         buildPhase: resources
+      # the IDE (web/ built with `npm ci && npm run build`): editor, Java engine, Python (Pyodide)
+      - path: Offleet/Resources/Web
+        type: folder
+        buildPhase: resources
+        optional: true
     info:
       path: Offleet/Info.plist
       properties:
@@ -32,6 +38,8 @@ targets:
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
         UIBackgroundModes: [audio]
+        NSMicrophoneUsageDescription: "Interview mode listens while you answer out loud. Your speech is turned into text on your iPhone."
+        NSSpeechRecognitionUsageDescription: "Interview mode turns your spoken answers into text so the interviewer can respond."
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UILaunchScreen:

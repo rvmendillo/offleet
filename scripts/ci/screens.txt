@@ -21,6 +21,8 @@
 20-me -uiScreen me
 21-review -uiScreen review
 24-tutorial-design-example -uiScreen tutorial -uiProblem consistent-hash-ring -uiFrame 2
+25-ide -uiScreen ide -uiProblem pair-sum-sorted -uiLang java
+26-interview -uiScreen interview -uiProblem pair-sum-sorted
 dark
 22-home-dark -uiScreen home
 23-tutorial-dark -uiScreen tutorial -uiProblem window-maximums -uiFrame 12

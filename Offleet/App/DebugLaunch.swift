@@ -21,7 +21,7 @@ enum DebugLaunch {
     static var tab: AppTab? {
         switch screen {
         case "home": return .home
-        case "practice", "problem", "tutorial", "mock": return .practice
+        case "practice", "problem", "tutorial", "mock", "ide", "interview": return .practice
         case "learn", "bite", "subject", "path", "review": return .learn
         case "listen", "nowplaying": return .listen
         case "me": return .me
@@ -31,7 +31,7 @@ enum DebugLaunch {
 
     static var practicePath: NavigationPath {
         var p = NavigationPath()
-        if let id = problem, screen == "problem" || screen == "tutorial" { p.append(Route.problem(id)) }
+        if let id = problem, ["problem", "tutorial", "ide", "interview"].contains(screen ?? "") { p.append(Route.problem(id)) }
         if screen == "mock" { p.append(Route.mock("any")) }
         return p
     }

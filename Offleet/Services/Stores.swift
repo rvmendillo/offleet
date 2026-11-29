@@ -50,6 +50,32 @@ final class ContentStore: ObservableObject {
     }
 
     func problem(_ id: String) -> Problem? { problemIndex[id] }
+
+    private var rawProblems: [String: Any]?
+    private var rawProblemList: [Any] = []
+
+    /// A problem exactly as problems.json has it (with its judge spec), for the IDE web page.
+    func problemJSON(_ id: String) -> Any? {
+        loadRawProblems()
+        return rawProblems?[id]
+    }
+
+    /// Every problem as JSON objects (the IDE self-test runs all of them).
+    var allProblemsJSON: [Any] {
+        loadRawProblems()
+        return rawProblemList
+    }
+
+    private func loadRawProblems() {
+        guard rawProblems == nil, let root,
+              let d = try? Data(contentsOf: root.appendingPathComponent("problems.json")),
+              let obj = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+              let list = obj["problems"] as? [[String: Any]] else { return }
+        rawProblemList = list
+        var map: [String: Any] = [:]
+        for p in list { if let id = p["id"] as? String { map[id] = p } }
+        rawProblems = map
+    }
     func pattern(_ id: String) -> PatternInfo? { patternIndex[id] }
     func bite(_ id: String) -> (Subject, Bite)? { biteIndex[id] }
     func subject(_ id: String) -> Subject? { subjects.first { $0.id == id } }
@@ -201,6 +227,11 @@ final class ProgressStore: ObservableObject {
                 $0.srs["p:" + id] = SRSItem(interval: 1, ease: 2.3, due: Self.day(offset: 1), reps: 0)
             }
         }
+    }
+    /// Solving a problem in the IDE (all tests pass) marks it solved; it never un-marks.
+    func markSolved(_ id: String) {
+        guard !data.solved.contains(id) else { return }
+        toggleSolved(id)
     }
     func toggleBookmark(_ id: String) { mutate { $0.bookmarked.formSymmetricDifference([id]) } }
     func markWatched(_ key: String) { mutate { $0.watched.insert(key) } }

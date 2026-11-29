@@ -8,6 +8,7 @@ struct ProblemsView: View {
     @State private var category = "all"
     @State private var difficulty = "All"
     @State private var pattern: String? = nil
+    @State private var showPlayground = false
     @State private var bookmarkedOnly = false
     @State private var hideSolved = false
 
@@ -51,12 +52,21 @@ struct ProblemsView: View {
                 }
             }
             .searchable(text: $query, prompt: "Search titles, topics, patterns")
+            .fullScreenCover(isPresented: $showPlayground) {
+                CodeIDEView(problem: nil)
+            }
             .navigationTitle("Practice")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink(value: Route.mock(pattern.map { "pattern:" + $0 } ?? (["ai-engineering", "system-design"].contains(category) ? "cat:" + category : "any"))) {
                         Label("Mock interview", systemImage: "timer")
                     }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showPlayground = true } label: {
+                        Label("Playground", systemImage: "curlybraces.square")
+                    }
+                    .accessibilityLabel("Open the code playground")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
