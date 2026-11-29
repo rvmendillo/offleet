@@ -13,7 +13,7 @@ export async function startPython(load, judgeSource, options = {}) {
   return {
     pyodide: py,
     version: py.runPython("import sys; sys.version.split()[0]"),
-    runTests: (src, spec, opts = {}) => call("run_tests", src, JSON.stringify(spec), JSON.stringify(opts)),
+    runTests: (src, spec, opts = {}, onResult = null) => call("run_tests", src, JSON.stringify(spec), JSON.stringify(opts), onResult ? (j) => onResult(JSON.parse(j)) : null),
     runMain: (src, opts = {}) => call("run_main", src, JSON.stringify(opts)),
     check: (src) => call("check", src),
   };

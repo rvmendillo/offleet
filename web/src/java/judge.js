@@ -259,6 +259,7 @@ export function runJava(src, problem, opts = {}) {
     r.ms = Date.now() - t0;
     r.stdout = rt.outBuf.join("");
     results.push(r);
+    if (opts.onResult) opts.onResult(r);
   }
   return { ok: results.every((x) => x.pass !== false), results, diagnostics: res.diagnostics };
 }

@@ -449,8 +449,9 @@ class _HarnessError(Exception):
     pass
 
 
-def run_tests(src, spec_json, opts_json="{}"):
-    """spec: {design, entry, pnames, jtypes, jret, check, out, cycle, tests: [[args, expected?], ...]}"""
+def run_tests(src, spec_json, opts_json="{}", on_result=None):
+    """spec: {design, entry, pnames, jtypes, jret, check, out, cycle, tests: [[args, expected?], ...]}
+    on_result (optional) is called with each test's result as JSON as soon as it finishes."""
     spec, opts = json.loads(spec_json), json.loads(opts_json or "{}")
     seconds = float(opts.get("timeLimitMs", 4000)) / 1000.0
     ns, code = _load(src)
@@ -520,6 +521,8 @@ def run_tests(src, spec_json, opts_json="{}"):
         r["ms"] = round((time.perf_counter() - t0) * 1000)
         r["stdout"] = cap.text() if cap else ""
         results.append(r)
+        if on_result is not None:
+            on_result(json.dumps(r))
     return json.dumps({"ok": all(x["pass"] is not False for x in results), "compileError": False,
                        "diagnostics": [], "results": results})
 

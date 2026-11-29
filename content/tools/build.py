@@ -198,6 +198,7 @@ def prepare(p, num, rep: Report):
         else:
             p["jret"], p["method"], params = sig
             p["jtypes"] = [t for t, _ in params]
+            p["jnames"] = [n for _, n in params]
         p["pnames"] = py_params(p["approaches"][0]["py_disp"]) if "py_disp" in p["approaches"][0] else []
     tests = []
     for ex in p.get("examples", []):
@@ -555,7 +556,8 @@ def judge_spec(p):
         "tests": [[copy.deepcopy(a), copy.deepcopy(e)] for a, e in p["_tests"]],
     }
     if not p["design"]:
-        spec.update({"method": p["method"], "jret": p["jret"], "jtypes": p["jtypes"], "pnames": p["pnames"],
+        spec.update({"method": p["method"], "jret": p["jret"], "jtypes": p["jtypes"], "jnames": p.get("jnames", []),
+                     "pnames": p["pnames"],
                      "entry": entry_name(py) if py else None})
     spec["starter"] = {"python": py_starter(p, py), "java": java_starter(p, java)}
     return spec
