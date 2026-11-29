@@ -92,6 +92,7 @@ struct ProblemsView: View {
             }
             .routes()
             .miniPlayerInset()
+            .adInset()
         }
     }
 

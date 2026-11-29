@@ -95,6 +95,7 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .routes()
             .miniPlayerInset()
+            .adInset()
         }
     }
 

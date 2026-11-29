@@ -31,7 +31,8 @@ jobs:
 
   web:
     name: IDE engines + editor (Node, JVM differential, Chromium e2e)
-    runs-on: ubuntu-latest
+    # Playwright's Chromium build needs an Ubuntu release it supports
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
       run:
@@ -81,8 +82,18 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Build (Release, iphoneos, no signing)
+        env:
+          ADMOB_IOS_APP_ID: ${{ secrets.ADMOB_IOS_APP_ID }}
+          ADMOB_IOS_BANNER_ID: ${{ secrets.ADMOB_IOS_BANNER_ID }}
+          ADMOB_IOS_INTERSTITIAL_ID: ${{ secrets.ADMOB_IOS_INTERSTITIAL_ID }}
         run: |
           set -o pipefail
+          ADS=()
+          # production AdMob IDs when the repository has them as secrets; Google's test IDs otherwise
+          if [ -n "$ADMOB_IOS_APP_ID" ]; then
+            ADS=(ADMOB_APP_ID="$ADMOB_IOS_APP_ID" ADMOB_BANNER_ID="$ADMOB_IOS_BANNER_ID" ADMOB_INTERSTITIAL_ID="$ADMOB_IOS_INTERSTITIAL_ID")
+            echo "Using production AdMob IDs"
+          fi
           xcodebuild \
             -project Offleet.xcodeproj \
             -scheme Offleet \
@@ -92,6 +103,7 @@ jobs:
             -derivedDataPath build \
             -IDEBuildingContinueBuildingAfterErrors=YES \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            "${ADS[@]}" \
             build | tee build.log | grep -E "error:|warning: unre|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log
       - name: Show compiler errors

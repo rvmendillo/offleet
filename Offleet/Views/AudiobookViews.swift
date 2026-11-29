@@ -55,6 +55,7 @@ struct LibraryView: View {
             .navigationTitle("Listen")
             .routes()
             .miniPlayerInset()
+            .adInset()
         }
     }
 }
@@ -281,5 +282,10 @@ struct MiniPlayerBar: View {
 extension View {
     func miniPlayerInset() -> some View {
         safeAreaInset(edge: .bottom) { MiniPlayerBar() }
+    }
+
+    /// A banner ad at the very bottom of a browse screen (nothing when ads are off or offline).
+    func adInset() -> some View {
+        safeAreaInset(edge: .bottom, spacing: 0) { AdBanner() }
     }
 }

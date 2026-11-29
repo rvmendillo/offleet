@@ -598,13 +598,16 @@ struct InterviewSimView: View {
                 .accessibilityLabel(typing ? "Hide keyboard input" : "Type instead of speaking")
                 Button { session.giveHint() } label: {
                     Label("Hint", systemImage: "lightbulb").font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
                         .padding(.horizontal, 14).frame(height: 46).background(Capsule().fill(.white.opacity(0.1)))
                 }
                 micButton
                 Button { advance() } label: {
-                    Label(nextTitle, systemImage: "forward.fill").font(.subheadline.weight(.semibold))
+                    Label("Next", systemImage: "forward.fill").font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
                         .padding(.horizontal, 14).frame(height: 46).background(Capsule().fill(.white.opacity(0.1)))
                 }
+                .accessibilityLabel("Next: \(nextTitle)")
             }
             .labelStyle(.titleAndIcon)
         }

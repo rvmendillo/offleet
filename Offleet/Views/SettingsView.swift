@@ -2,6 +2,7 @@ import AVFoundation
 import SwiftUI
 
 struct SettingsView: View {
+    @ObservedObject private var ads = AdsManager.shared
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var progress: ProgressStore
     @EnvironmentObject private var content: ContentStore
@@ -98,6 +99,14 @@ struct SettingsView: View {
                     LabeledContent("Problems", value: "\(content.problems.count)")
                     LabeledContent("Reviewer bites", value: "\(content.subjects.reduce(0) { $0 + $1.allBites.count })")
                     LabeledContent("Audiobooks", value: "\(content.books.count)")
+                }
+
+                if ads.privacyOptionsRequired {
+                    Section {
+                        Button("Privacy choices") { ads.showPrivacyOptions() }
+                    } footer: {
+                        Text("Change how ads use your data.")
+                    }
                 }
 
                 Section {

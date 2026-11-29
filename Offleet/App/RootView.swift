@@ -51,6 +51,10 @@ struct RootView: View {
             audiobook.attach(progress: progress)
             await content.load()
             applyDebugLaunch()
+            if settings.hasOnboarded { AdsManager.shared.start() }
+        }
+        .onChange(of: settings.hasOnboarded) { _, done in
+            if done { AdsManager.shared.start() }
         }
     }
 }

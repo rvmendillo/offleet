@@ -81,6 +81,7 @@ struct ReviewerHomeView: View {
             .searchable(text: $query, prompt: "Search every bite")
             .routes()
             .miniPlayerInset()
+            .adInset()
         }
     }
 }

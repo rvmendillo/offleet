@@ -52,16 +52,16 @@ struct ProblemDetailView: View {
                     .accessibilityLabel("Mark solved")
                 }
             }
-            .fullScreenCover(item: $launch) { l in
+            .fullScreenCover(item: $launch, onDismiss: { AdsManager.shared.naturalBreak() }) { l in
                 TutorialPlayerView(problem: p, approachId: l.approachId)
             }
             .sheet(isPresented: $showNotes) {
                 NotesSheet(problem: p)
             }
-            .fullScreenCover(isPresented: $showIDE) {
+            .fullScreenCover(isPresented: $showIDE, onDismiss: { AdsManager.shared.naturalBreak() }) {
                 CodeIDEView(problem: p, initialLanguage: lang)
             }
-            .fullScreenCover(isPresented: $showInterview) {
+            .fullScreenCover(isPresented: $showInterview, onDismiss: { AdsManager.shared.naturalBreak() }) {
                 InterviewSimView(problem: p, language: lang)
             }
             .onAppear {
