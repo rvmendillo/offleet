@@ -44,7 +44,7 @@ PROBLEM_MODULES = [
 FRAMEWORK_MODULES = ["spring_boot", "angular"]
 REVIEWER_MODULES = ["cs", "ai", "adv_math", "calculus", "ai_eng", "system_design", "playbook", "cheatsheets"]
 BOOK_MODULES = ["handbook"]
-PROBLEM_MODULES += ["ai_engineering", "senior_design", "classics_1"]
+PROBLEM_MODULES += ["ai_engineering", "senior_design", "classics_1", "classics_2"]
 
 MAX_STEPS = 34
 ALGO_CATEGORIES = {"algorithms", "ai-engineering", "system-design"}
