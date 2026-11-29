@@ -190,7 +190,7 @@ export function runJava(src, problem, opts = {}) {
   rt.outBuf = []; rt.outLen = 0;
   try { rt.deadline = Date.now() + timeLimit; prog.clinit(); }
   catch (e) {
-    const ex = exceptionText(R.jexSafe ? R.jexSafe(e) : safeJex(e), prog);
+    const ex = exceptionText(safeJex(e), prog);
     return { ok: false, results: problem.tests.map((t, i) => ({ i, pass: false, error: ex.text, kind: ex.kind })) };
   }
   const tests = problem.tests;
@@ -260,6 +260,15 @@ export function runJava(src, problem, opts = {}) {
     r.stdout = rt.outBuf.join("");
     results.push(r);
     if (opts.onResult) opts.onResult(r);
+    if (r.kind === "tle" && opts.stopOnTle !== false) {
+      // like an online judge: one test over the time limit ends the run
+      for (let j = i + 1; j < tests.length; j++) {
+        const sk = { i: j, expected: tests[j][1], pass: false, kind: "skipped", error: "Not run: an earlier test exceeded the time limit", ms: 0, stdout: "" };
+        results.push(sk);
+        if (opts.onResult) opts.onResult(sk);
+      }
+      break;
+    }
   }
   return { ok: results.every((x) => x.pass !== false), results, diagnostics: res.diagnostics };
 }

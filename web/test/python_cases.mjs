@@ -57,9 +57,13 @@ t("exponential recursion without loops -> TLE", () => {
   const r = py.runTests("def f(n):\n    return n if n < 2 else f(n-1) + f(n-2)\ndef pair_sum(nums, target):\n    return [f(60), 0]\n", { ...sum2, tests: [sum2.tests[0]] }, { timeLimitMs: 300 });
   assert.equal(r.results[0].kind, "tle");
 });
-t("next test runs normally after TLE", () => {
-  const r = py.runTests("def pair_sum(nums, target):\n    if len(nums) == 4:\n        while True: pass\n    return [0, 1]\n", sum2, { timeLimitMs: 200 });
+t("next test runs normally after TLE (stopOnTle off)", () => {
+  const r = py.runTests("def pair_sum(nums, target):\n    if len(nums) == 4:\n        while True: pass\n    return [0, 1]\n", sum2, { timeLimitMs: 200, stopOnTle: false });
   assert.equal(r.results[0].kind, "tle"); assert.equal(r.results[1].pass, true);
+});
+t("TLE skips the remaining tests by default", () => {
+  const r = py.runTests("def pair_sum(nums, target):\n    while True: pass\n", sum2, { timeLimitMs: 200 });
+  assert.equal(r.results.length, 2); assert.equal(r.results[0].kind, "tle"); assert.equal(r.results[1].kind, "skipped");
 });
 t("recursion error", () => {
   const r = py.runTests("def f(n):\n    return f(n + 1)\ndef pair_sum(nums, target):\n    return f(0)\n", { ...sum2, tests: [sum2.tests[0]] });

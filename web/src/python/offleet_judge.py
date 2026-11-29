@@ -523,6 +523,15 @@ def run_tests(src, spec_json, opts_json="{}", on_result=None):
         results.append(r)
         if on_result is not None:
             on_result(json.dumps(r))
+        if r.get("kind") == "tle" and opts.get("stopOnTle", True):
+            # like an online judge: one test over the time limit ends the run
+            for j in range(i + 1, len(tests)):
+                sk = {"i": j, "expected": tests[j][1] if len(tests[j]) > 1 else None, "pass": False, "kind": "skipped",
+                      "error": "Not run: an earlier test exceeded the time limit", "ms": 0, "stdout": ""}
+                results.append(sk)
+                if on_result is not None:
+                    on_result(json.dumps(sk))
+            break
     return json.dumps({"ok": all(x["pass"] is not False for x in results), "compileError": False,
                        "diagnostics": [], "results": results})
 

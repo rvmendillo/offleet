@@ -5,7 +5,7 @@ import { tags as t } from "@lezer/highlight";
 
 function chrome(c, dark) {
   return EditorView.theme({
-    "&": { color: c.fg, backgroundColor: c.bg, height: "100%" },
+    "&": { color: c.fg, backgroundColor: c.bg },
     ".cm-content": { caretColor: c.caret, fontFamily: "var(--mono)", padding: "6px 0" },
     ".cm-cursor, .cm-dropCursor": { borderLeftColor: c.caret, borderLeftWidth: "2px" },
     "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection": { backgroundColor: c.selection },
