@@ -160,7 +160,7 @@ jobs:
         run: |
           xcodegen generate
           set -o pipefail
-          xcodebuild -project Offleet.xcodeproj -scheme Offleet -configuration Debug -sdk iphonesimulator -skipMacroValidation -skipPackagePluginValidation \
+          xcodebuild -project Offleet.xcodeproj -scheme Offleet -configuration Debug -sdk iphonesimulator ARCHS=arm64 ONLY_ACTIVE_ARCH=YES -skipMacroValidation -skipPackagePluginValidation \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
             CODE_SIGNING_ALLOWED=NO build | tail -3
       - name: Self-test every reference solution in the app's IDE engines
