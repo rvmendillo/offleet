@@ -8,6 +8,10 @@ enum AISettings {
         ("claude-opus-5-5", "Claude Opus 5.5 (best for code)"),
         ("claude-sonnet-5-5", "Claude Sonnet 5.5 (faster)"),
         ("claude-haiku-5-5", "Claude Haiku 5.5 (fastest)"),
+        // optional on-device models: downloaded from inside the editor, then they run offline
+        ("local:Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC", "On device: Qwen2.5 Coder 1.5B (~1 GB)"),
+        ("local:Qwen2.5-Coder-0.5B-Instruct-q4f16_1-MLC", "On device: Qwen2.5 Coder 0.5B (~0.4 GB)"),
+        ("local:Qwen2.5-Coder-3B-Instruct-q4f16_1-MLC", "On device: Qwen2.5 Coder 3B (~2 GB)"),
     ]
     private static let service = "com.computercyantist.app.ai"
     private static let account = "anthropic-api-key"

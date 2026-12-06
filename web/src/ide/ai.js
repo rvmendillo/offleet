@@ -8,7 +8,27 @@ export const MODELS = [
   { id: "claude-opus-5-5", label: "Claude Opus 5.5 (best for code)" },
   { id: "claude-sonnet-5-5", label: "Claude Sonnet 5.5 (faster)" },
   { id: "claude-haiku-5-5", label: "Claude Haiku 5.5 (fastest)" },
+  // optional on-device models (downloaded inside the app, run offline through WebGPU)
+  { id: "local:Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC", label: "On device: Qwen2.5 Coder 1.5B (~1 GB)", local: true },
+  { id: "local:Qwen2.5-Coder-0.5B-Instruct-q4f16_1-MLC", label: "On device: Qwen2.5 Coder 0.5B (~0.4 GB)", local: true },
+  { id: "local:Qwen2.5-Coder-3B-Instruct-q4f16_1-MLC", label: "On device: Qwen2.5 Coder 3B (~2 GB)", local: true },
 ];
+
+let localLib = null;
+/** Loads the on-device runtime bundle (local-llm.js) the first time it's needed. */
+export function localRuntime() {
+  if (!localLib) {
+    localLib = new Promise((resolve, reject) => {
+      if (globalThis.CCLocalLLM) return resolve(globalThis.CCLocalLLM);
+      const s = document.createElement("script");
+      s.src = "local-llm.js";
+      s.onload = () => resolve(globalThis.CCLocalLLM);
+      s.onerror = () => { localLib = null; reject(new Error("could not load the on-device runtime")); };
+      document.head.appendChild(s);
+    });
+  }
+  return localLib;
+}
 
 // Roles from the BMAD Method (github.com/bmad-code-org/BMAD-METHOD, MIT), condensed for a phone-sized chat.
 export const ROLES = {
@@ -59,7 +79,11 @@ export class Assistant {
     if (model && MODELS.some((m) => m.id === model)) this.model = model;
   }
 
-  get ready() { return !!this.key; }
+  get isLocal() { return this.model.startsWith("local:"); }
+
+  get localId() { return this.model.slice("local:".length); }
+
+  get ready() { return this.isLocal || !!this.key; }
 
   reset() { this.history = []; }
 
@@ -70,6 +94,7 @@ export class Assistant {
    * onText(fullTextSoFar) is called as text arrives; resolves with the final text.
    */
   async send(ctx, onText) {
+    if (this.isLocal) return this.sendLocal(ctx, onText);
     if (!this.key) throw new Error("Add your Claude API key in Settings → AI assistant.");
     if (!this.client) this.client = new Anthropic({ apiKey: this.key, dangerouslyAllowBrowser: true });
     const parts = [];
@@ -98,6 +123,22 @@ export class Assistant {
     if (final.stop_reason === "refusal") throw new Error("Claude declined this request.");
     this.history.push(user, { role: "assistant", content: final.content });
     if (this.history.length > 12) this.history = this.history.slice(-12);
+    return text;
+  }
+
+  async sendLocal(ctx, onText) {
+    const rt = await localRuntime();
+    const parts = [`Language: ${ctx.language}`, "Current file:\n```" + ctx.language + "\n" + ctx.code + "\n```"];
+    if (ctx.selection) parts.push("Selected text:\n```" + ctx.language + "\n" + ctx.selection + "\n```");
+    if (ctx.problem) parts.unshift(`Problem: ${ctx.problem.title}`);
+    parts.push(`Request: ${ctx.prompt}`);
+    const user = { role: "user", content: parts.join("\n\n") };
+    const system = [SYSTEM, MODES[ctx.mode] || MODES.ask, (ROLES[ctx.role] || ROLES.dev).prompt].join("\n\n");
+    this.abort = new AbortController();
+    const prior = this.history.filter((m) => typeof m.content === "string").slice(-4);
+    const text = await rt.chat(this.localId, system, [...prior, user], onText, this.abort.signal);
+    this.abort = null;
+    this.history.push(user, { role: "assistant", content: text });
     return text;
   }
 }

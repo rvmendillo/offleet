@@ -2,7 +2,7 @@
 // Native code drives it through window.CCIDE and listens to the messages posted by `bridge.post`.
 import { createEditor } from "./editor.js";
 import { EngineClient } from "./engine-client.js";
-import { Assistant, MODELS, ROLES, ACTIONS, extractCode } from "./ai.js";
+import { Assistant, MODELS, ROLES, ACTIONS, extractCode, localRuntime } from "./ai.js";
 
 // ------------------------------------------------------------------ native bridge
 const bridge = {
@@ -574,20 +574,51 @@ function renderAI() {
     h("button", { class: "seg-btn" + (AI.mode === m ? " on" : ""), onclick: () => { AI.mode = m; renderAI(); }, text: m === "code" ? "Code" : m === "plan" ? "Plan" : "Ask" })));
   const role = h("select", { class: "ai-select", "aria-label": "BMAD role", onchange: (e) => { AI.role = e.target.value; } },
     Object.entries(ROLES).map(([id, r]) => { const o = h("option", { value: id, text: r.label }); if (id === AI.role) o.selected = true; return o; }));
-  const model = h("select", { class: "ai-select", "aria-label": "Model", onchange: (e) => assistant.configure({ model: e.target.value }) },
+  const model = h("select", { class: "ai-select", "aria-label": "Model", onchange: (e) => { assistant.configure({ model: e.target.value }); bridge.post({ type: "ai-model", model: e.target.value }); renderAI(); } },
     MODELS.map((m) => { const o = h("option", { value: m.id, text: m.label }); if (m.id === assistant.model) o.selected = true; return o; }));
   const head = h("div", { class: "ai-head" }, h("strong", { text: "AI Assistant" }), modes,
     h("button", { class: "btn icon", "aria-label": "Close assistant", onclick: () => toggleAI(false), text: "✕" }));
+  const local = assistant.isLocal ? h("div", { class: "ai-local", id: "ai-local" }) : null;
+  if (local) renderLocal(local);
   const chips = h("div", { class: "ai-chips" }, Object.entries(ACTIONS).map(([id, a]) =>
     h("button", { class: "chip", disabled: AI.busy, onclick: () => askAI(a.prompt, a.mode), text: a.label })));
   const log = h("div", { class: "ai-log", id: "ai-log" }, AI.log.map(renderAIMessage));
-  if (!assistant.ready) log.append(h("div", { class: "ai-msg note", text: "Add your Claude API key in Settings → AI assistant to use it. Everything else works offline." }));
+  if (!assistant.ready && !assistant.isLocal) log.append(h("div", { class: "ai-msg note", text: "Add your Claude API key in Settings → AI assistant to use it. Everything else works offline." }));
   const input = h("textarea", { class: "ai-input", id: "ai-input", rows: 2, placeholder: AI.mode === "plan" ? "Describe what to build…" : AI.mode === "code" ? "Tell me what to write or change…" : "Ask about your code…",
     onkeydown: (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); sendAI(); } } });
   const send = h("button", { class: "btn submit", disabled: false, onclick: () => (AI.busy ? assistant.stop() : sendAI()), text: AI.busy ? "Stop" : "Send" });
   const foot = h("div", { class: "ai-foot" }, input, send);
-  p.append(head, h("div", { class: "ai-row" }, role, model, h("button", { class: "chip", onclick: () => { assistant.reset(); AI.log = []; renderAI(); }, text: "New chat" })), chips, log, foot);
+  p.append(head, h("div", { class: "ai-row" }, role, model, h("button", { class: "chip", onclick: () => { assistant.reset(); AI.log = []; renderAI(); }, text: "New chat" })), local, chips, log, foot);
   log.scrollTop = log.scrollHeight;
+}
+
+// on-device model status: download with progress, delete, or why it can't run here
+async function renderLocal(box) {
+  const id = assistant.localId;
+  box.textContent = "Checking on-device model…";
+  let rt;
+  try { rt = await localRuntime(); } catch (e) { box.textContent = e.message; return; }
+  const why = rt.supported();
+  if (why) { box.textContent = why + " Use a Claude model instead."; return; }
+  const have = await rt.isDownloaded(id);
+  box.innerHTML = "";
+  if (AI.downloading) { box.append(h("span", { text: AI.downloading })); return; }
+  if (have) {
+    box.append(h("span", { text: "Downloaded · runs offline" }),
+      h("button", { class: "chip", onclick: async () => { await rt.remove(id); renderAI(); }, text: "Delete model" }));
+  } else {
+    box.append(h("span", { text: "Not downloaded yet" }),
+      h("button", { class: "chip apply", onclick: async () => {
+        AI.downloading = "Starting download…";
+        renderAI();
+        try {
+          await rt.load(id, (p) => { AI.downloading = `Downloading ${Math.round((p.progress || 0) * 100)}%`; const el = $("#ai-local"); if (el) el.firstChild && (el.firstChild.textContent = AI.downloading); });
+          AI.downloading = null;
+          toast("Model ready: it now works offline");
+        } catch (e) { AI.downloading = null; toast("Download failed: " + e.message, 4000); }
+        renderAI();
+      }, text: "Download (Wi-Fi recommended)" }));
+  }
 }
 
 function renderAIMessage(m) {

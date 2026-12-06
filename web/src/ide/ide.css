@@ -193,3 +193,5 @@ pre.stdout { color: var(--panel-fg); max-height: 220px; overflow: auto; }
     padding-top: calc(10px + env(safe-area-inset-top)); padding-right: calc(10px + env(safe-area-inset-right)); }
   .ai-open .app { margin-right: min(42%, 460px); }
 }
+
+.ai-local { display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: .9; flex-wrap: wrap; }

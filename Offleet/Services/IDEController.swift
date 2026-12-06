@@ -215,6 +215,8 @@ final class IDEController: NSObject, ObservableObject, WKScriptMessageHandler, W
             if let l = body["language"] as? String { language = l }
         case "settings":
             if let s = body["settings"] as? [String: Any] { IDESettings.save(s) }
+        case "ai-model":
+            if let m = body["model"] as? String, AISettings.models.contains(where: { $0.id == m }) { AISettings.model = m }
         case "status":
             if let p = body["python"] as? String { pythonStatus = p }
         case "run-start":

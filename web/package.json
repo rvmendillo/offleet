@@ -21,6 +21,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.2",
     "@lezer/highlight": "1.2.5",
+    "@mlc-ai/web-llm": "0.2.89",
     "pyodide": "0.27.8"
   },
   "devDependencies": {

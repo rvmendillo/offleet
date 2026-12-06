@@ -16,6 +16,7 @@ const common = { bundle: true, minify: true, target: ["es2020", "safari15", "chr
 await esbuild.build({ ...common, entryPoints: [path.join(here, "src/ide/ide.js")], outfile: path.join(dist, "ide.js"), format: "iife" });
 await esbuild.build({ ...common, entryPoints: [path.join(here, "src/engine/worker.js")], outfile: path.join(dist, "engine-worker.js"), format: "iife",
   loader: { ".py": "text" } });
+await esbuild.build({ ...common, target: ["es2022", "safari17", "chrome113"], entryPoints: [path.join(here, "src/ide/local-llm.js")], outfile: path.join(dist, "local-llm.js"), format: "iife" });
 for (const f of ["index.html", "ide.css", "brand-mark.svg"]) fs.copyFileSync(path.join(here, "src/ide", f), path.join(dist, f));
 fs.mkdirSync(path.join(dist, "pyodide"));
 const pyo = path.join(here, "node_modules/pyodide");
@@ -27,6 +28,8 @@ fs.writeFileSync(path.join(dist, "THIRD_PARTY.txt"), [
   `Pyodide ${pyVersion} (CPython compiled to WebAssembly) - Mozilla Public License 2.0 - https://github.com/pyodide/pyodide`,
   "CPython 3.12 - Python Software Foundation License - https://docs.python.org/3/license.html",
   "CodeMirror 6 and Lezer - MIT License - https://codemirror.net",
+  "WebLLM (MLC AI) - Apache License 2.0 - https://github.com/mlc-ai/web-llm (on-device models download separately under their own licenses, e.g. Qwen2.5-Coder: Apache 2.0)",
+  "Anthropic TypeScript SDK - MIT License - https://github.com/anthropics/anthropic-sdk-typescript",
   "",
 ].join("\n"));
 const size = (p) => fs.statSync(p).size;

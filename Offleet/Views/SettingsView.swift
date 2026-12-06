@@ -110,7 +110,7 @@ struct SettingsView: View {
                 } header: {
                     Text("AI assistant")
                 } footer: {
-                    Text("Optional. Powers Ask, Plan and Code in the editor (boilerplate, refactoring, prompt-based coding, BMAD roles). Your key stays in this device's Keychain and is sent only to Anthropic. Get one at console.anthropic.com.")
+                    Text("Optional. Powers Ask, Plan and Code in the editor (boilerplate, refactoring, prompt-based coding, BMAD roles). Claude models use your key, which stays in this device's Keychain and is sent only to Anthropic (get one at console.anthropic.com). On-device models need no key: download one from the editor's AI panel and it runs offline (iOS 26+).")
                 }
 
                 Section("Library") {
