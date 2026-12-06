@@ -1,9 +1,11 @@
 import Foundation
+#if !targetEnvironment(simulator)
 import HuggingFace
 import MLXHuggingFace
 import MLXLLM
 import MLXLMCommon
 import Tokenizers
+#endif
 
 /// Optional on-device coding models, run natively on the GPU with Apple's MLX (Metal). Downloaded from Hugging Face
 /// on request, then they work offline. The editor (web) asks for them through IDEController's "local-llm" messages.
@@ -18,6 +20,7 @@ final class LocalLLM {
         "local:Qwen2.5-Coder-3B-Instruct-q4f16_1-MLC": "mlx-community/Qwen2.5-Coder-3B-Instruct-4bit",
     ]
 
+    #if !targetEnvironment(simulator)
     private var container: ModelContainer?
     private var loadedId: String?
     private var task: Task<Void, Never>?
@@ -65,6 +68,23 @@ final class LocalLLM {
         }
         return text
     }
+
+    #else
+    // MLX needs a real device GPU: the simulator build only reports it as unavailable
+    private var loadedId: String?
+    private var task: Task<Void, Never>?
+    private let downloadedKey = "localllm.downloaded"
+    func isDownloaded(_ id: String) -> Bool { false }
+    func load(_ id: String, progress: @escaping @Sendable (Double) -> Void) async throws {
+        throw NSError(domain: "LocalLLM", code: 2, userInfo: [NSLocalizedDescriptionKey: "On-device models run on a real iPhone or iPad, not the simulator."])
+    }
+    func chat(_ id: String, system: String, prompt: String, onText: @escaping (String) -> Void) async throws -> String {
+        try await load(id) { _ in }
+        return ""
+    }
+    private func markDownloaded(_ id: String, _ on: Bool) {}
+    private var container: Any?
+    #endif
 
     func remove(_ id: String) {
         if loadedId == id { container = nil; loadedId = nil }
