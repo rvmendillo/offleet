@@ -30,7 +30,7 @@ problem(
             while node or stack:
                 while node:
                     stack.append(node)
-                    node = node.left  #> Go left to {node.val}.
+                    node = node.left
                 node = stack.pop()
                 res.append(node.val)  #> Visit {node.val}; inorder so far {res}.
                 node = node.right
@@ -394,7 +394,7 @@ problem(
                     if not node.left:
                         node.left = TreeNode(value)  #> {value} < {node.val} and the left spot is free: insert here.
                         return root
-                    node = node.left
+                    node = node.left  #> Go left to {node.val}.
                 else:
                     if not node.right:
                         node.right = TreeNode(value)  #> {value} > {node.val} and the right spot is free: insert here.
