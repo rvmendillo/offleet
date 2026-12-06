@@ -4,11 +4,11 @@ import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLi
 import { EditorState, Compartment, EditorSelection } from "@codemirror/state";
 import { indentOnInput, bracketMatching, foldGutter, foldKeymap, indentUnit, syntaxTree } from "@codemirror/language";
 import { defaultKeymap, history, historyKeymap, indentWithTab, toggleComment, copyLineDown, deleteLine,
-  moveLineUp, moveLineDown, undo, redo, selectAll, indentSelection } from "@codemirror/commands";
+  moveLineUp, moveLineDown, undo, redo, selectAll, indentSelection, selectParentSyntax, simplifySelection, cursorMatchingBracket } from "@codemirror/commands";
 import { autocompletion, completionKeymap, closeBrackets, closeBracketsKeymap, snippetCompletion, startCompletion,
   acceptCompletion, completionStatus } from "@codemirror/autocomplete";
 import { linter, lintGutter, setDiagnostics } from "@codemirror/lint";
-import { searchKeymap, highlightSelectionMatches } from "@codemirror/search";
+import { searchKeymap, highlightSelectionMatches, openSearchPanel, gotoLine } from "@codemirror/search";
 import { java } from "@codemirror/lang-java";
 import { python } from "@codemirror/lang-python";
 import { darcula, intellijLight } from "./theme.js";
@@ -119,7 +119,44 @@ export function createEditor({ parent, doc, language, settings, engine, getSpec,
 
   const fontTheme = (px) => EditorView.theme({ "&": { fontSize: px + "px" }, ".cm-content, .cm-gutters": { lineHeight: "1.5" } });
 
+  // IntelliJ "Rename" feel: select every whole-word occurrence of the symbol under the cursor, type once to rename all
+  const renameSymbol = (v) => {
+    const st = v.state, r = st.selection.main;
+    const w = st.wordAt(r.head);
+    if (!w) return false;
+    const name = st.sliceDoc(w.from, w.to);
+    if (!/^[A-Za-z_$][\w$]*$/.test(name)) return false;
+    const re = new RegExp("(?<![\\w$])" + name.replace(/\$/g, "\\$") + "(?![\\w$])", "g");
+    const doc = st.doc.toString();
+    const ranges = [];
+    let m, main = 0;
+    while ((m = re.exec(doc))) { if (m.index === w.from) main = ranges.length; ranges.push(EditorSelection.range(m.index, m.index + name.length)); }
+    v.dispatch({ selection: EditorSelection.create(ranges, main), scrollIntoView: true, userEvent: "select" });
+    return true;
+  };
+  // File structure (IntelliJ Cmd-F12): classes, methods and functions with their lines
+  const structure = (st) => {
+    const out = [];
+    const text = st.doc.toString();
+    const re = /^[ \t]*(?:(?:public|private|protected|static|final|abstract|synchronized)\s+)*(?:(class|interface|enum|record)\s+(\w+)|def\s+(\w+)\s*\(|[\w<>\[\], ?]+\s+(\w+)\s*\([^)]*\)\s*(?:throws\s+[\w.,\s]+)?\{)/gm;
+    let m;
+    while ((m = re.exec(text))) {
+      const name = m[2] || m[3] || m[4];
+      if (!name || ["if", "for", "while", "switch", "catch", "return", "new"].includes(name)) continue;
+      const line = st.doc.lineAt(m.index).number;
+      out.push({ name, kind: m[1] || (m[3] ? "def" : "method"), line });
+    }
+    return out;
+  };
+
   const ideKeymap = [
+    { key: "Shift-F6", run: renameSymbol, preventDefault: true },
+    { key: "Alt-ArrowUp", run: selectParentSyntax },   // Extend Selection
+    { key: "Alt-ArrowDown", run: simplifySelection },  // Shrink Selection
+    { key: "Mod-l", run: gotoLine, preventDefault: true },
+    { key: "Mod-g", run: gotoLine, preventDefault: true },
+    { key: "Mod-r", run: openSearchPanel, preventDefault: true },
+    { key: "Mod-Shift-m", run: cursorMatchingBracket },
     { key: "Mod-Enter", run: () => { onRun(); return true; } },
     { key: "Shift-Mod-Enter", run: () => { onSubmit(); return true; } },
     { key: "Mod-/", run: toggleComment },
@@ -177,6 +214,10 @@ export function createEditor({ parent, doc, language, settings, engine, getSpec,
     },
     setDoc(text) { view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text }, selection: { anchor: 0 } }); },
     getDoc() { return view.state.doc.toString(); },
+    renameSymbol() { const ok = renameSymbol(view); view.focus(); return ok; },
+    gotoLine() { gotoLine(view); },
+    find() { openSearchPanel(view); },
+    structure() { return structure(view.state); },
     /** The selected text (empty when nothing is selected) and its range. */
     getSelection() { const r = view.state.selection.main; return { from: r.from, to: r.to, text: view.state.sliceDoc(r.from, r.to) }; },
     replaceRange(from, to, text) { view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length } }); view.focus(); },

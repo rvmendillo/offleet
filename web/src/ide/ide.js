@@ -171,7 +171,11 @@ function toggleMenu(ev) {
   const add = (...xs) => { for (const x of xs) if (x) m.append(x); };
   add(
     S.chrome.reset ? item("Reset to starter code", resetCode) : null,
-    item("Reformat code", () => editor.reindent()),
+    item("Reformat code", () => editor.reindent(), "⌥⌘L"),
+    item("Rename symbol", () => { if (!editor.renameSymbol()) toast("Put the cursor on a name first"); }, "⇧F6"),
+    item("Find / Replace", () => editor.find(), "⌘F / ⌘R"),
+    item("Go to line", () => editor.gotoLine(), "⌘L"),
+    item("File structure", () => showStructure(), "⌘F12"),
     h("div", { class: "menu-row" },
       h("span", { text: "Font size" }),
       h("div", { class: "stepper" },
@@ -553,6 +557,19 @@ function resetCode() {
   S.codes[S.lang] = code;
   saveCode(S.lang, code);
   toast("Reset to the starter code");
+}
+
+// IntelliJ "File Structure" popup: jump to a class or method
+document.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "F12") { e.preventDefault(); showStructure(); } });
+function showStructure() {
+  const m = $("#menu");
+  m.innerHTML = "";
+  const items = editor.structure();
+  m.append(h("div", { class: "menu-title", text: "File structure" }));
+  if (!items.length) m.append(h("div", { class: "menu-item", text: "No classes or methods yet" }));
+  for (const it of items) m.append(h("button", { class: "menu-item", onclick: () => { editor.goto(it.line); m.hidden = true; } },
+    h("span", { text: (it.kind === "class" || it.kind === "interface" || it.kind === "enum" || it.kind === "record" ? "Ⓒ " : "ⓜ ") + it.name }), h("span", { class: "menu-sub", text: "line " + it.line })));
+  m.hidden = false;
 }
 
 // ------------------------------------------------------------------ AI assistant

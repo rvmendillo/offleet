@@ -195,3 +195,4 @@ pre.stdout { color: var(--panel-fg); max-height: 220px; overflow: auto; }
 }
 
 .ai-local { display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: .9; flex-wrap: wrap; }
+.menu-title { padding: 8px 12px 4px; font-size: 12px; opacity: .7; }
