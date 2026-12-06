@@ -177,6 +177,9 @@ export function createEditor({ parent, doc, language, settings, engine, getSpec,
     },
     setDoc(text) { view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text }, selection: { anchor: 0 } }); },
     getDoc() { return view.state.doc.toString(); },
+    /** The selected text (empty when nothing is selected) and its range. */
+    getSelection() { const r = view.state.selection.main; return { from: r.from, to: r.to, text: view.state.sliceDoc(r.from, r.to) }; },
+    replaceRange(from, to, text) { view.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length } }); view.focus(); },
     applySettings(s) {
       view.dispatch({ effects: [
         themeC.reconfigure(s.theme === "light" ? intellijLight : darcula),

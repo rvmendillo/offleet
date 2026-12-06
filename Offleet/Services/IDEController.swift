@@ -147,6 +147,7 @@ final class IDEController: NSObject, ObservableObject, WKScriptMessageHandler, W
                 "python": CodeStore.load(problem: self.problemId, language: "python").map { $0 as Any } ?? NSNull(),
             ],
             "chrome": chrome,
+            "ai": AISettings.config,
         ]
         if let problemJSON { cfg["problem"] = problemJSON }
         lastOpen = cfg

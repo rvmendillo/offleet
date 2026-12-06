@@ -2,6 +2,7 @@
 // Native code drives it through window.CCIDE and listens to the messages posted by `bridge.post`.
 import { createEditor } from "./editor.js";
 import { EngineClient } from "./engine-client.js";
+import { Assistant, MODELS, ROLES, ACTIONS, extractCode } from "./ai.js";
 
 // ------------------------------------------------------------------ native bridge
 const bridge = {
@@ -75,6 +76,7 @@ function buildShell() {
     h("section", { class: "panel", id: "panel" }, h("div", { class: "panel-head", id: "panel-head" }), h("div", { class: "panel-body", id: "panel-body" })),
     h("div", { class: "menu", id: "menu", hidden: true }),
     h("div", { class: "toast", id: "toast", hidden: true }),
+    h("aside", { class: "ai-panel", id: "ai-panel", hidden: true }),
   );
   buildSymbols();
 }
@@ -119,6 +121,7 @@ function icon(name) {
     undo: "M9 7H4V2M4.5 7A8 8 0 1 1 6 16",
     redo: "M15 7h5V2M19.5 7A8 8 0 1 0 18 16",
     more: "M5 12h.01M12 12h.01M19 12h.01",
+    ai: "M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z",
     check: "M5 12.5l4.5 4.5L19 7.5",
     chev: "M6 9l6 6 6-6",
     kb: "M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8M3 6h18v12H3z",
@@ -152,8 +155,10 @@ function renderToolbar() {
   const submitBtn = S.mode !== "playground" && S.chrome.submit
     ? h("button", { class: "btn submit", id: "submit-btn", disabled: S.running, onclick: () => run("submit"), title: "Submit (⇧⌘↩)" }, h("span", { text: S.running && S.runKind === "submit" ? "Judging" : "Submit" }))
     : null;
+  // no assistant during a mock interview
+  const aiBtn = S.mode === "interview" ? null : h("button", { class: "btn icon ai-btn" + (AI.open ? " on" : ""), "aria-label": "AI assistant", id: "ai-btn", onclick: () => toggleAI() }, icon("ai"));
   const more = h("button", { class: "btn icon", "aria-label": "More", id: "more-btn", onclick: toggleMenu }, icon("more"));
-  for (const k of [seg, h("div", { class: "spacer" }), runBtn, submitBtn, more]) if (k) tb.append(k);
+  for (const k of [seg, h("div", { class: "spacer" }), runBtn, submitBtn, aiBtn, more]) if (k) tb.append(k);
 }
 
 function toggleMenu(ev) {
@@ -550,6 +555,93 @@ function resetCode() {
   toast("Reset to the starter code");
 }
 
+// ------------------------------------------------------------------ AI assistant
+const assistant = new Assistant();
+const AI = { open: false, mode: "ask", role: "dev", busy: false, log: [] };
+
+function toggleAI(force) {
+  AI.open = force === undefined ? !AI.open : !!force;
+  $("#ai-panel").hidden = !AI.open;
+  document.documentElement.classList.toggle("ai-open", AI.open);
+  renderToolbar();
+  if (AI.open) renderAI();
+}
+
+function renderAI() {
+  const p = $("#ai-panel");
+  p.innerHTML = "";
+  const modes = h("div", { class: "seg ai-modes" }, ["ask", "plan", "code"].map((m) =>
+    h("button", { class: "seg-btn" + (AI.mode === m ? " on" : ""), onclick: () => { AI.mode = m; renderAI(); }, text: m === "code" ? "Code" : m === "plan" ? "Plan" : "Ask" })));
+  const role = h("select", { class: "ai-select", "aria-label": "BMAD role", onchange: (e) => { AI.role = e.target.value; } },
+    Object.entries(ROLES).map(([id, r]) => { const o = h("option", { value: id, text: r.label }); if (id === AI.role) o.selected = true; return o; }));
+  const model = h("select", { class: "ai-select", "aria-label": "Model", onchange: (e) => assistant.configure({ model: e.target.value }) },
+    MODELS.map((m) => { const o = h("option", { value: m.id, text: m.label }); if (m.id === assistant.model) o.selected = true; return o; }));
+  const head = h("div", { class: "ai-head" }, h("strong", { text: "AI Assistant" }), modes,
+    h("button", { class: "btn icon", "aria-label": "Close assistant", onclick: () => toggleAI(false), text: "✕" }));
+  const chips = h("div", { class: "ai-chips" }, Object.entries(ACTIONS).map(([id, a]) =>
+    h("button", { class: "chip", disabled: AI.busy, onclick: () => askAI(a.prompt, a.mode), text: a.label })));
+  const log = h("div", { class: "ai-log", id: "ai-log" }, AI.log.map(renderAIMessage));
+  if (!assistant.ready) log.append(h("div", { class: "ai-msg note", text: "Add your Claude API key in Settings → AI assistant to use it. Everything else works offline." }));
+  const input = h("textarea", { class: "ai-input", id: "ai-input", rows: 2, placeholder: AI.mode === "plan" ? "Describe what to build…" : AI.mode === "code" ? "Tell me what to write or change…" : "Ask about your code…",
+    onkeydown: (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); sendAI(); } } });
+  const send = h("button", { class: "btn submit", disabled: false, onclick: () => (AI.busy ? assistant.stop() : sendAI()), text: AI.busy ? "Stop" : "Send" });
+  const foot = h("div", { class: "ai-foot" }, input, send);
+  p.append(head, h("div", { class: "ai-row" }, role, model, h("button", { class: "chip", onclick: () => { assistant.reset(); AI.log = []; renderAI(); }, text: "New chat" })), chips, log, foot);
+  log.scrollTop = log.scrollHeight;
+}
+
+function renderAIMessage(m) {
+  const box = h("div", { class: "ai-msg " + m.who });
+  box.append(h("div", { class: "ai-text", text: m.text || (m.who === "bot" ? "…" : "") }));
+  if (m.who === "bot" && !m.streaming && m.code) {
+    box.append(h("button", { class: "chip apply", onclick: () => applyAI(m), text: m.range ? "Replace selection" : "Apply to editor" }));
+  }
+  if (m.who === "bot" && !m.streaming && m.mode === "plan" && m.text) {
+    box.append(h("button", { class: "chip apply", onclick: () => { AI.mode = "code"; askAI("Implement this plan:\n" + m.text, "code"); }, text: "Implement this plan" }));
+  }
+  if (m.error) box.classList.add("err");
+  return box;
+}
+
+function applyAI(m) {
+  if (m.range) editor.replaceRange(m.range.from, m.range.to, m.code.replace(/\n$/, ""));
+  else editor.setDoc(m.code);
+  S.codes[S.lang] = editor.getDoc();
+  saveCode(S.lang, S.codes[S.lang]);
+  toast("Applied. Undo with ↶ if needed.");
+}
+
+function sendAI() {
+  const el = $("#ai-input");
+  const text = el ? el.value.trim() : "";
+  if (!text) return;
+  el.value = "";
+  askAI(text, AI.mode);
+}
+
+async function askAI(prompt, mode) {
+  if (AI.busy) return;
+  if (!assistant.ready) { bridge.post({ type: "ai-needs-key" }); toast("Add your Claude API key in Settings first"); return; }
+  const sel = editor.getSelection();
+  const range = sel.text && mode === "code" ? { from: sel.from, to: sel.to } : null;
+  AI.log.push({ who: "me", text: prompt });
+  const bot = { who: "bot", text: "", streaming: true, mode, range };
+  AI.log.push(bot);
+  AI.busy = true;
+  renderAI();
+  const redraw = () => { const log = $("#ai-log"); if (log) { log.lastChild.replaceWith(renderAIMessage(bot)); log.scrollTop = log.scrollHeight; } };
+  try {
+    await assistant.send({ mode, role: AI.role, language: S.lang, code: editor.getDoc(), selection: sel.text, problem: S.problem, prompt }, (t) => { bot.text = t; redraw(); });
+    if (mode === "code") bot.code = extractCode(bot.text);
+  } catch (e) {
+    bot.error = true;
+    bot.text = (bot.text ? bot.text + "\n\n" : "") + (e && e.name === "AbortError" ? "Stopped." : "Error: " + ((e && e.message) || e));
+  }
+  bot.streaming = false;
+  AI.busy = false;
+  renderAI();
+}
+
 // ------------------------------------------------------------------ public API for the native apps
 const api = {
   /**
@@ -562,6 +654,7 @@ const api = {
     S.spec = S.problem ? S.problem.judge || null : null;
     S.chrome = { submit: true, reset: true, languages: true, ...(cfg.chrome || {}) };
     S.settings = { ...DEFAULT_SETTINGS, ...(cfg.settings || {}) };
+    if (cfg.ai) assistant.configure(cfg.ai);
     S.lang = cfg.language === "python" ? "python" : "java";
     S.codes = {};
     for (const l of ["java", "python"]) {
@@ -590,6 +683,9 @@ const api = {
   setSettings(s) { Object.assign(S.settings, s || {}); applyTheme(); editor.applySettings(S.settings); },
   setChrome(c) { Object.assign(S.chrome, c || {}); renderToolbar(); },
   setReadOnly(ro) { editor.setReadOnly(ro); },
+  /** AI assistant: { key, model }; the key comes from the app's Keychain. */
+  setAI(cfg) { assistant.configure(cfg || {}); if (AI.open) renderAI(); },
+  openAI(open = true) { toggleAI(open); },
   /** Hosts that resize the page for the on-screen keyboard (Android) say whether it is showing. */
   setKeyboard(on) { nativeKeyboard = !!on; applyViewport(); },
   setCode(code) { editor.setDoc(code); },

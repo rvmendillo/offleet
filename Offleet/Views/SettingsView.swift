@@ -7,6 +7,8 @@ struct SettingsView: View {
     @EnvironmentObject private var progress: ProgressStore
     @EnvironmentObject private var content: ContentStore
     @State private var confirmReset = false
+    @State private var aiKey = AISettings.apiKey
+    @State private var aiModel = AISettings.model
     @StateObject private var preview = ScriptReader(owner: "preview")
 
     var body: some View {
@@ -94,6 +96,22 @@ struct SettingsView: View {
                     Text("Voices & offline use")
                 }
                 .font(.footnote)
+
+                Section {
+                    SecureField("Claude API key", text: $aiKey)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .onSubmit { AISettings.apiKey = aiKey }
+                        .onChange(of: aiKey) { _, v in AISettings.apiKey = v }
+                    Picker("Model", selection: $aiModel) {
+                        ForEach(AISettings.models, id: \.id) { m in Text(m.label).tag(m.id) }
+                    }
+                    .onChange(of: aiModel) { _, v in AISettings.model = v }
+                } header: {
+                    Text("AI assistant")
+                } footer: {
+                    Text("Optional. Powers Ask, Plan and Code in the editor (boilerplate, refactoring, prompt-based coding, BMAD roles). Your key stays in this device's Keychain and is sent only to Anthropic. Get one at console.anthropic.com.")
+                }
 
                 Section("Library") {
                     LabeledContent("Problems", value: "\(content.problems.count)")
