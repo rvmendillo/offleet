@@ -215,6 +215,8 @@ final class IDEController: NSObject, ObservableObject, WKScriptMessageHandler, W
             if let l = body["language"] as? String { language = l }
         case "settings":
             if let s = body["settings"] as? [String: Any] { IDESettings.save(s) }
+        case "local-llm":
+            handleLocalLLM(body)
         case "ai-model":
             if let m = body["model"] as? String, AISettings.models.contains(where: { $0.id == m }) { AISettings.model = m }
         case "status":
@@ -231,6 +233,45 @@ final class IDEController: NSObject, ObservableObject, WKScriptMessageHandler, W
             onResult?(r)
         case "selftest":
             if body["done"] as? Bool == true { onSelfTest?(body) }
+        default:
+            break
+        }
+    }
+
+    // MARK: on-device models (MLX)
+
+    private func reply(_ payload: [String: Any]) {
+        webView.evaluateJavaScript("window.CCIDE && window.CCIDE._native(\(Self.json(payload))); true", completionHandler: nil)
+    }
+
+    private func handleLocalLLM(_ body: [String: Any]) {
+        let req = (body["reqId"] as? Int) ?? 0
+        let id = (body["id"] as? String) ?? ""
+        let llm = LocalLLM.shared
+        switch body["op"] as? String {
+        case "status":
+            reply(["reqId": req, "done": true, "downloaded": llm.isDownloaded(id)])
+        case "delete":
+            llm.remove(id)
+            reply(["reqId": req, "done": true])
+        case "stop":
+            llm.stop()
+        case "download":
+            llm.start { [weak self] in
+                do {
+                    try await llm.load(id) { p in Task { @MainActor in self?.reply(["reqId": req, "progress": p]) } }
+                    self?.reply(["reqId": req, "done": true])
+                } catch { self?.reply(["reqId": req, "error": error.localizedDescription]) }
+            }
+        case "chat":
+            let system = (body["system"] as? String) ?? ""
+            let prompt = (body["prompt"] as? String) ?? ""
+            llm.start { [weak self] in
+                do {
+                    let text = try await llm.chat(id, system: system, prompt: prompt) { t in self?.reply(["reqId": req, "text": t]) }
+                    self?.reply(["reqId": req, "done": true, "text": text])
+                } catch { self?.reply(["reqId": req, "error": error.localizedDescription]) }
+            }
         default:
             break
         }

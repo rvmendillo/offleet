@@ -81,6 +81,8 @@ jobs:
           fi
       - name: Generate Xcode project
         run: xcodegen generate
+      - name: Metal toolchain (MLX shaders)
+        run: xcodebuild -downloadComponent MetalToolchain || true
       - name: Build (Release, iphoneos, no signing)
         env:
           ADMOB_IOS_APP_ID: ${{ secrets.ADMOB_IOS_APP_ID }}
@@ -102,6 +104,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             -IDEBuildingContinueBuildingAfterErrors=YES \
+            -skipMacroValidation -skipPackagePluginValidation \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             "${ADS[@]}" \
             build | tee build.log | grep -E "error:|warning: unre|BUILD (SUCCEEDED|FAILED)" || true
@@ -113,6 +116,9 @@ jobs:
         run: |
           APP=build/Build/Products/Release-iphoneos/ComputerCyantist.app
           test -d "$APP"
+          # ad-hoc signature carrying the entitlements (increased memory limit) so sideloading tools keep them
+          codesign --force --sign - --entitlements build/entitlements.plist --timestamp=none "$APP" || codesign --force --sign - --entitlements Offleet/Offleet.entitlements "$APP"
+          codesign -d --entitlements - "$APP" | head -20 || true
           rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
           zip -qry ComputerCyantist.ipa Payload
           ls -lh ComputerCyantist.ipa
@@ -144,7 +150,7 @@ jobs:
         run: |
           xcodegen generate
           set -o pipefail
-          xcodebuild -project Offleet.xcodeproj -scheme Offleet -configuration Debug -sdk iphonesimulator \
+          xcodebuild -project Offleet.xcodeproj -scheme Offleet -configuration Debug -sdk iphonesimulator -skipMacroValidation -skipPackagePluginValidation \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
             CODE_SIGNING_ALLOWED=NO build | tail -3
       - name: Self-test every reference solution in the app's IDE engines

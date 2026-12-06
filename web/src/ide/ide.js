@@ -2,7 +2,7 @@
 // Native code drives it through window.CCIDE and listens to the messages posted by `bridge.post`.
 import { createEditor } from "./editor.js";
 import { EngineClient } from "./engine-client.js";
-import { Assistant, MODELS, ROLES, ACTIONS, extractCode, localRuntime } from "./ai.js";
+import { Assistant, MODELS, ROLES, ACTIONS, extractCode, localRuntime, nativeReply } from "./ai.js";
 
 // ------------------------------------------------------------------ native bridge
 const bridge = {
@@ -783,6 +783,7 @@ const api = {
   /** AI assistant: { key, model }; the key comes from the app's Keychain. */
   setAI(cfg) { assistant.configure(cfg || {}); if (AI.open) renderAI(); },
   openAI(open = true) { toggleAI(open); },
+  _native(m) { nativeReply(m); },
   /** Hosts that resize the page for the on-screen keyboard (Android) say whether it is showing. */
   setKeyboard(on) { nativeKeyboard = !!on; applyViewport(); },
   setCode(code) { editor.setDoc(code); },

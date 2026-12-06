@@ -14,9 +14,42 @@ export const MODELS = [
   { id: "local:Qwen2.5-Coder-3B-Instruct-q4f16_1-MLC", label: "On device: Qwen2.5 Coder 3B (~2 GB)", local: true },
 ];
 
+// iOS runs on-device models natively (Apple MLX on Metal); the page talks to it through the app bridge.
+const nativeHost = () => typeof window !== "undefined" && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.cc;
+const pending = new Map();
+let reqSeq = 0;
+function nativeCall(msg, onEvent) {
+  const reqId = ++reqSeq;
+  return new Promise((resolve, reject) => {
+    pending.set(reqId, { resolve, reject, onEvent });
+    window.webkit.messageHandlers.cc.postMessage({ type: "local-llm", reqId, ...msg });
+  });
+}
+/** Called by the app with { reqId, progress | text | done | error }. */
+export function nativeReply(m) {
+  const p = pending.get(m.reqId);
+  if (!p) return;
+  if (m.error) { pending.delete(m.reqId); p.reject(new Error(m.error)); return; }
+  if (p.onEvent && !m.done) p.onEvent(m);
+  if (m.done) { pending.delete(m.reqId); p.resolve(m); }
+}
+const NATIVE_RUNTIME = {
+  supported: () => null,
+  isDownloaded: async (id) => (await nativeCall({ op: "status", id: "local:" + id })).downloaded,
+  remove: (id) => nativeCall({ op: "delete", id: "local:" + id }),
+  load: (id, onProgress) => nativeCall({ op: "download", id: "local:" + id }, (e) => onProgress && e.progress !== undefined && onProgress({ progress: e.progress })),
+  async chat(id, system, messages, onText, signal) {
+    const prompt = messages.map((m) => (m.role === "user" ? "" : "Previous answer:\n") + (typeof m.content === "string" ? m.content : "")).join("\n\n");
+    if (signal) signal.addEventListener("abort", () => window.webkit.messageHandlers.cc.postMessage({ type: "local-llm", op: "stop" }));
+    const r = await nativeCall({ op: "chat", id: "local:" + id, system, prompt }, (e) => e.text !== undefined && onText(e.text));
+    return r.text || "";
+  },
+};
+
 let localLib = null;
-/** Loads the on-device runtime bundle (local-llm.js) the first time it's needed. */
+/** On-device runtime: native MLX inside the iOS app, WebLLM (WebGPU) elsewhere. */
 export function localRuntime() {
+  if (nativeHost()) return Promise.resolve(NATIVE_RUNTIME);
   if (!localLib) {
     localLib = new Promise((resolve, reject) => {
       if (globalThis.CCLocalLLM) return resolve(globalThis.CCLocalLLM);
