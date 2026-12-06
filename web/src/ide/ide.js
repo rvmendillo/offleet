@@ -71,6 +71,7 @@ function buildShell() {
   app.innerHTML = "";
   app.append(
     h("header", { class: "toolbar", id: "toolbar" }),
+    h("nav", { class: "files", id: "files" }),
     h("div", { class: "editor-wrap" }, h("div", { id: "editor", class: "editor" })),
     h("div", { class: "symbols", id: "symbols" }),
     h("section", { class: "panel", id: "panel" }, h("div", { class: "panel-head", id: "panel-head" }), h("div", { class: "panel-body", id: "panel-body" })),
@@ -368,6 +369,7 @@ function summarize(res, kind) {
 }
 
 async function run(kind) {
+  if (S.file === "scratch") switchFile("solution");
   if (S.running || !S.spec) return;
   const lang = S.lang;
   const src = editor.getDoc();
@@ -489,6 +491,7 @@ function renderResult() {
 
 // ------------------------------------------------------------------ playground (main / script)
 async function runMain() {
+  if (S.file === "scratch") switchFile("solution");
   if (S.running) return;
   const lang = S.lang;
   S.running = true;
@@ -540,8 +543,38 @@ function starter(lang) {
   return (S.spec.starter && S.spec.starter[lang]) || "";
 }
 
+// ------------------------------------------------------------------ file tabs: the judged solution and a free scratch file
+const scratchKey = () => `cc.scratch.${S.problem ? S.problem.id : "playground"}`;
+function loadScratch() { try { S.scratch = localStorage.getItem(scratchKey()) || ""; } catch { S.scratch = ""; } }
+const saveScratch = debounce(() => { try { localStorage.setItem(scratchKey(), S.scratch); } catch { /* private mode */ } }, 400);
+const SCRATCH_HINT = { java: "// Scratch: notes, experiments, brute force. Never judged.\n", python: "# Scratch: notes, experiments, brute force. Never judged.\n" };
+
+function fileName(lang) {
+  if (S.mode === "playground") return lang === "python" ? "main.py" : "Main.java";
+  return lang === "python" ? "solution.py" : "Solution.java";
+}
+
+function renderFiles() {
+  const nav = $("#files");
+  if (!nav) return;
+  nav.innerHTML = "";
+  for (const [id, label] of [["solution", fileName(S.lang)], ["scratch", S.lang === "python" ? "scratch.py" : "Scratch.java"]]) {
+    nav.append(h("button", { class: "file" + (S.file === id ? " on" : ""), onclick: () => switchFile(id) }, label));
+  }
+}
+
+function switchFile(id) {
+  if (id === S.file) return;
+  const doc = editor.getDoc();
+  if (S.file === "scratch") { S.scratch = doc; saveScratch(); } else { S.codes[S.lang] = doc; }
+  S.file = id;
+  editor.setDoc(id === "scratch" ? (S.scratch || SCRATCH_HINT[S.lang]) : S.codes[S.lang]);
+  renderFiles();
+}
+
 function switchLanguage(lang) {
   if (lang === S.lang || S.running) return;
+  if (S.file === "scratch") switchFile("solution");
   S.codes[S.lang] = editor.getDoc();
   S.lang = lang;
   const code = S.codes[lang] ?? starter(lang);
@@ -551,6 +584,7 @@ function switchLanguage(lang) {
   renderToolbar();
   renderPanel();
   bridge.post({ type: "language", language: lang });
+  renderFiles();
 }
 
 function resetCode() {
@@ -724,6 +758,8 @@ const api = {
       }
       S.codes[l] = saved || starter(l);
     }
+    S.file = "solution";
+    loadScratch();
     S.cases = initialCases();
     S.activeCase = 0;
     S.result = null;
@@ -732,12 +768,13 @@ const api = {
     editor.applySettings(S.settings);
     editor.setLanguage(S.lang, S.codes[S.lang]);
     setPanel(S.mode === "playground" ? "console" : "testcase", cfg.panelOpen ?? false);
+    renderFiles();
     renderToolbar();
     if (S.lang === "python") engine.loadPython().catch(() => {});
     else engine.start().catch(() => {});
     return true;
   },
-  getState() { return { language: S.lang, code: editor.getDoc(), codes: { ...S.codes, [S.lang]: editor.getDoc() }, result: S.result && { status: S.result.status, passed: S.result.passed, total: S.result.total } }; },
+  getState() { const sol = S.file === "scratch" ? S.codes[S.lang] : editor.getDoc(); return { language: S.lang, code: sol, codes: { ...S.codes, [S.lang]: sol }, result: S.result && { status: S.result.status, passed: S.result.passed, total: S.result.total } }; },
   run(kind = "run") { return S.mode === "playground" ? runMain() : run(kind); },
   setLanguage(l) { switchLanguage(l); },
   setSettings(s) { Object.assign(S.settings, s || {}); applyTheme(); editor.applySettings(S.settings); },
@@ -792,7 +829,10 @@ function boot() {
   editor = createEditor({
     parent: $("#editor"), doc: "", language: S.lang, settings: S.settings, engine,
     getSpec: () => (S.spec && { pnames: S.spec.pnames, jtypes: S.spec.jtypes }) || null,
-    onChange: (code) => { S.codes[S.lang] = code; saveCode(S.lang, code); },
+    onChange: (code) => {
+      if (S.file === "scratch") { S.scratch = code; saveScratch(); return; }
+      S.codes[S.lang] = code; saveCode(S.lang, code);
+    },
     onRun: () => api.run("run"),
     onSubmit: () => (S.mode === "playground" ? runMain() : run("submit")),
     onLint: () => { const n = editor ? editor.diagnostics().length : 0; if (n !== S.problemCount || S.panel === "problems") { S.problemCount = n; renderPanel(); } },

@@ -202,3 +202,6 @@ pre.stdout { color: var(--panel-fg); max-height: 220px; overflow: auto; }
 .problem .sev { color: #c75450; } .problem.warning .sev { color: #d9a343; }
 .problem .msg { flex: 1; } .problem .loc { opacity: .6; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
 .tab .count { margin-right: 5px; background: #c75450; color: #fff; border-radius: 8px; padding: 0 5px; font-size: 11px; }
+.files { flex: none; display: flex; gap: 2px; padding: 0 6px; background: var(--bar); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.file { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--fg); opacity: .7; padding: 6px 10px; font: 12.5px ui-monospace, Menlo, monospace; }
+.file.on { opacity: 1; border-bottom-color: #3592c4; }
