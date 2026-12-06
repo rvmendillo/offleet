@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="two-sum-any-order",
-    title="Pair Sum in Any Order",
+    title="Two Sum",
     difficulty="Easy",
     topics=["Array", "Hash Map", "Two Pointers"],
     statement="""
@@ -90,7 +90,7 @@ problem(
 
 problem(
     id="has-repeat",
-    title="Any Value Twice?",
+    title="Contains Duplicate",
     difficulty="Easy",
     topics=["Array", "Hash Set", "Sorting"],
     statement="""
@@ -158,7 +158,7 @@ problem(
 
 problem(
     id="same-letters",
-    title="Same Letters, Different Order",
+    title="Valid Anagram",
     difficulty="Easy",
     topics=["String", "Hash Map", "Counting"],
     statement="""
@@ -205,7 +205,7 @@ problem(
 
 problem(
     id="group-anagrams",
-    title="Group Words by Their Letters",
+    title="Group Anagrams",
     difficulty="Medium",
     topics=["String", "Hash Map", "Sorting"],
     statement="""
@@ -252,7 +252,7 @@ problem(
 
 problem(
     id="top-k-frequent",
-    title="The k Most Common Values",
+    title="Top K Frequent Elements",
     difficulty="Medium",
     topics=["Array", "Hash Map", "Bucket Sort", "Heap"],
     statement="""
@@ -308,7 +308,7 @@ problem(
 
 problem(
     id="product-except-self",
-    title="Product of Everything Else",
+    title="Product of Array Except Self",
     difficulty="Medium",
     topics=["Array", "Prefix Sum", "Two Pointers"],
     statement="""
@@ -358,7 +358,7 @@ problem(
 
 problem(
     id="longest-consecutive-run",
-    title="Longest Run of Consecutive Values",
+    title="Longest Consecutive Sequence",
     difficulty="Medium",
     topics=["Array", "Hash Set"],
     statement="""
@@ -409,7 +409,7 @@ problem(
 
 problem(
     id="majority-vote",
-    title="The Majority Value",
+    title="Majority Element",
     difficulty="Easy",
     topics=["Array", "Counting"],
     statement="""
@@ -453,7 +453,7 @@ problem(
 
 problem(
     id="first-unique-letter",
-    title="First Letter That Appears Once",
+    title="First Unique Character",
     difficulty="Easy",
     topics=["String", "Hash Map", "Counting"],
     statement="""
@@ -495,7 +495,7 @@ problem(
 
 problem(
     id="letter-pattern-match",
-    title="Same Shape Strings",
+    title="Isomorphic Strings",
     difficulty="Easy",
     topics=["String", "Hash Map"],
     statement="""
@@ -540,7 +540,7 @@ problem(
 
 problem(
     id="ransom-letters",
-    title="Build a Note From Magazine Letters",
+    title="Ransom Note",
     difficulty="Easy",
     topics=["String", "Hash Map", "Counting"],
     statement="""
@@ -587,7 +587,7 @@ problem(
 
 problem(
     id="first-missing-positive",
-    title="Smallest Missing Positive",
+    title="First Missing Positive",
     difficulty="Hard",
     topics=["Array", "Hash Map", "In-place"],
     statement="""

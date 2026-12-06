@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="merge-intervals",
-    title="Merge Overlapping Intervals",
+    title="Merge Intervals",
     difficulty="Medium",
     topics=["Array", "Intervals", "Sorting"],
     statement="""
@@ -50,7 +50,7 @@ problem(
 
 problem(
     id="insert-interval",
-    title="Insert Into a Sorted Schedule",
+    title="Insert Interval",
     difficulty="Medium",
     topics=["Array", "Intervals"],
     statement="""
@@ -102,7 +102,7 @@ problem(
 
 problem(
     id="fewest-removals",
-    title="Fewest Removals for No Overlaps",
+    title="Non-overlapping Intervals",
     difficulty="Medium",
     topics=["Array", "Intervals", "Greedy", "Sorting"],
     statement="""
@@ -149,7 +149,7 @@ problem(
 
 problem(
     id="attend-all-meetings",
-    title="Can You Attend Every Meeting?",
+    title="Meeting Rooms",
     difficulty="Easy",
     topics=["Array", "Intervals", "Sorting"],
     statement="""
@@ -189,7 +189,7 @@ problem(
 
 problem(
     id="rooms-needed",
-    title="How Many Meeting Rooms?",
+    title="Meeting Rooms II",
     difficulty="Medium",
     topics=["Array", "Intervals", "Two Pointers", "Sorting"],
     patterns=["two-pointers"],
@@ -244,7 +244,7 @@ problem(
 
 problem(
     id="interval-overlaps",
-    title="Overlaps of Two Schedules",
+    title="Interval List Intersections",
     difficulty="Medium",
     topics=["Array", "Intervals", "Two Pointers"],
     patterns=["two-pointers"],
@@ -297,7 +297,7 @@ problem(
 
 problem(
     id="fewest-arrows",
-    title="Fewest Arrows to Pop Every Balloon",
+    title="Minimum Arrows to Burst Balloons",
     difficulty="Medium",
     topics=["Array", "Intervals", "Greedy", "Sorting"],
     statement="""
@@ -339,7 +339,7 @@ problem(
 
 problem(
     id="common-free-slot",
-    title="First Free Slot for Two Calendars",
+    title="Meeting Scheduler",
     difficulty="Medium",
     topics=["Intervals", "Two Pointers", "Scheduling"],
     patterns=["two-pointers"],

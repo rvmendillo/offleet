@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="pair-sum-sorted",
-    title="Pair Sum in a Sorted List",
+    title="Two Sum II - Sorted Array",
     difficulty="Easy",
     topics=["Array", "Two Pointers"],
     statement="""
@@ -61,7 +61,7 @@ problem(
 
 problem(
     id="clean-palindrome",
-    title="Palindrome After Cleanup",
+    title="Valid Palindrome",
     difficulty="Easy",
     topics=["String", "Two Pointers"],
     statement="""
@@ -117,7 +117,7 @@ problem(
 
 problem(
     id="reverse-chars",
-    title="Reverse Characters In Place",
+    title="Reverse String",
     difficulty="Easy",
     topics=["String", "Two Pointers"],
     statement="""
@@ -161,7 +161,7 @@ problem(
 
 problem(
     id="move-zeros",
-    title="Push Zeros to the End",
+    title="Move Zeroes",
     difficulty="Easy",
     topics=["Array", "Two Pointers"],
     statement="""
@@ -208,7 +208,7 @@ problem(
 
 problem(
     id="dedupe-sorted",
-    title="Remove Repeats From a Sorted List",
+    title="Remove Duplicates from Sorted Array",
     difficulty="Easy",
     topics=["Array", "Two Pointers"],
     statement="""
@@ -256,7 +256,7 @@ problem(
 
 problem(
     id="keep-at-most-two",
-    title="Allow Each Value At Most Twice",
+    title="Remove Duplicates from Sorted Array II",
     difficulty="Medium",
     topics=["Array", "Two Pointers"],
     statement="""
@@ -304,7 +304,7 @@ problem(
 
 problem(
     id="merge-into-first",
-    title="Merge Two Sorted Lists Into the First",
+    title="Merge Sorted Array",
     difficulty="Easy",
     topics=["Array", "Two Pointers", "Sorting"],
     statement="""
@@ -352,7 +352,7 @@ problem(
 
 problem(
     id="sorted-squares",
-    title="Squares in Sorted Order",
+    title="Squares of a Sorted Array",
     difficulty="Easy",
     topics=["Array", "Two Pointers", "Sorting"],
     statement="""
@@ -403,7 +403,7 @@ problem(
 
 problem(
     id="most-water",
-    title="Biggest Water Tank",
+    title="Container With Most Water",
     difficulty="Medium",
     topics=["Array", "Two Pointers", "Greedy"],
     statement="""
@@ -456,7 +456,7 @@ problem(
 
 problem(
     id="three-sum-zero",
-    title="Triples That Sum to Zero",
+    title="3Sum",
     difficulty="Medium",
     topics=["Array", "Two Pointers", "Sorting"],
     statement="""
@@ -527,7 +527,7 @@ problem(
 
 problem(
     id="three-sum-closest",
-    title="Triple Sum Closest to Target",
+    title="3Sum Closest",
     difficulty="Medium",
     topics=["Array", "Two Pointers", "Sorting"],
     statement="""
@@ -589,7 +589,7 @@ problem(
 
 problem(
     id="sort-three-colors",
-    title="Sort Three Colors",
+    title="Sort Colors",
     difficulty="Medium",
     topics=["Array", "Two Pointers", "Sorting"],
     statement="""
@@ -639,7 +639,7 @@ problem(
 
 problem(
     id="trapped-rain",
-    title="Trapped Rainwater",
+    title="Trapping Rain Water",
     difficulty="Hard",
     topics=["Array", "Two Pointers", "Dynamic Programming"],
     statement="""
@@ -698,7 +698,7 @@ problem(
 
 problem(
     id="is-subsequence",
-    title="Hidden Inside Another String",
+    title="Is Subsequence",
     difficulty="Easy",
     topics=["String", "Two Pointers"],
     statement="""
@@ -741,7 +741,7 @@ problem(
 
 problem(
     id="rotate-right",
-    title="Rotate an Array to the Right",
+    title="Rotate Array",
     difficulty="Medium",
     topics=["Array", "Two Pointers", "Math"],
     statement="""
@@ -794,7 +794,7 @@ problem(
 
 problem(
     id="rescue-boats",
-    title="Fewest Rescue Boats",
+    title="Boats to Save People",
     difficulty="Medium",
     topics=["Array", "Two Pointers", "Greedy", "Sorting"],
     statement="""
@@ -843,7 +843,7 @@ problem(
 
 problem(
     id="almost-palindrome",
-    title="Palindrome With One Deletion",
+    title="Valid Palindrome II",
     difficulty="Easy",
     topics=["String", "Two Pointers", "Greedy"],
     statement="""
@@ -900,7 +900,7 @@ problem(
 
 problem(
     id="reverse-vowels",
-    title="Reverse Only the Vowels",
+    title="Reverse Vowels of a String",
     difficulty="Easy",
     topics=["String", "Two Pointers"],
     statement="""
@@ -954,7 +954,7 @@ problem(
 
 problem(
     id="backspace-equal",
-    title="Equal After Backspaces",
+    title="Backspace String Compare",
     difficulty="Easy",
     topics=["String", "Two Pointers", "Stack"],
     statement="""
@@ -1024,7 +1024,7 @@ problem(
 
 problem(
     id="next-arrangement",
-    title="Next Bigger Arrangement",
+    title="Next Permutation",
     difficulty="Medium",
     topics=["Array", "Two Pointers"],
     statement="""
@@ -1082,7 +1082,7 @@ problem(
 
 problem(
     id="find-the-duplicate",
-    title="The One Repeated Number",
+    title="Find the Duplicate Number",
     difficulty="Medium",
     topics=["Array", "Two Pointers", "Binary Search"],
     statement="""
@@ -1130,7 +1130,7 @@ problem(
 
 problem(
     id="sorted-intersection",
-    title="Common Values of Two Sorted Lists",
+    title="Intersection of Two Sorted Arrays",
     difficulty="Easy",
     topics=["Array", "Two Pointers"],
     statement="""

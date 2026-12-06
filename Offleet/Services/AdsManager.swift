@@ -26,8 +26,14 @@ final class AdsManager: NSObject, ObservableObject, FullScreenContentDelegate {
     /// Ads stay off for UI tests and screenshots unless `-uiAds 1` is passed.
     private var disabled: Bool { DebugLaunch.isActive && DebugLaunch.value("-uiAds") != "1" }
 
+    // Debug builds always use Google's test units, so development never touches the live ones.
+    #if DEBUG
+    static var bannerUnitID: String { "ca-app-pub-3940256099942544/2435281174" }
+    static var interstitialUnitID: String { "ca-app-pub-3940256099942544/4411468910" }
+    #else
     static var bannerUnitID: String { info("CCAdBannerUnitID") ?? "ca-app-pub-3940256099942544/2435281174" }
     static var interstitialUnitID: String { info("CCAdInterstitialUnitID") ?? "ca-app-pub-3940256099942544/4411468910" }
+    #endif
     private static func info(_ key: String) -> String? {
         guard let v = Bundle.main.object(forInfoDictionaryKey: key) as? String, v.hasPrefix("ca-app-pub-") else { return nil }
         return v

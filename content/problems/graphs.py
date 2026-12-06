@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="count-islands",
-    title="Count the Islands",
+    title="Number of Islands",
     difficulty="Medium",
     topics=["Graph", "DFS", "Matrix"],
     statement="""
@@ -64,7 +64,7 @@ problem(
 
 problem(
     id="largest-island",
-    title="Largest Island Area",
+    title="Max Area of Island",
     difficulty="Medium",
     topics=["Graph", "DFS", "Matrix"],
     statement="""
@@ -120,7 +120,7 @@ problem(
 
 problem(
     id="paint-fill",
-    title="Paint Bucket Fill",
+    title="Flood Fill",
     difficulty="Easy",
     topics=["Graph", "DFS", "Matrix"],
     statement="""
@@ -175,7 +175,7 @@ problem(
 
 problem(
     id="spreading-rot",
-    title="Minutes Until Everything Rots",
+    title="Rotting Oranges",
     difficulty="Medium",
     topics=["Graph", "BFS", "Matrix"],
     statement="""
@@ -247,7 +247,7 @@ problem(
 
 problem(
     id="can-finish-courses",
-    title="Can Every Course Be Taken?",
+    title="Course Schedule",
     difficulty="Medium",
     topics=["Graph", "Topological Sort", "BFS"],
     statement="""
@@ -311,7 +311,7 @@ problem(
 
 problem(
     id="course-order",
-    title="An Order for Every Course",
+    title="Course Schedule II",
     difficulty="Medium",
     topics=["Graph", "Topological Sort", "Heap"],
     statement="""
@@ -373,7 +373,7 @@ problem(
 
 problem(
     id="clone-graph",
-    title="Deep Copy a Graph",
+    title="Clone Graph",
     difficulty="Medium",
     topics=["Graph", "BFS", "Hash Map"],
     statement="""
@@ -430,7 +430,7 @@ problem(
 
 problem(
     id="word-ladder",
-    title="Shortest Word Ladder",
+    title="Word Ladder",
     difficulty="Hard",
     topics=["Graph", "BFS", "String"],
     statement="""
@@ -499,7 +499,7 @@ problem(
 
 problem(
     id="redundant-link",
-    title="The Link That Makes a Loop",
+    title="Redundant Connection",
     difficulty="Medium",
     topics=["Graph", "Union-Find"],
     statement="""
@@ -560,7 +560,7 @@ problem(
 
 problem(
     id="signal-delay",
-    title="How Long Until Every Server Hears?",
+    title="Network Delay Time",
     difficulty="Medium",
     topics=["Graph", "Shortest Path", "Heap"],
     statement="""

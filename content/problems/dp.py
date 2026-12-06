@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="climb-stairs",
-    title="Ways to Climb the Stairs",
+    title="Climbing Stairs",
     difficulty="Easy",
     topics=["Dynamic Programming", "Math"],
     patterns=["sliding-window"],
@@ -43,7 +43,7 @@ problem(
 
 problem(
     id="cheapest-stairs",
-    title="Cheapest Way Up",
+    title="Min Cost Climbing Stairs",
     difficulty="Easy",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -82,7 +82,7 @@ problem(
 
 problem(
     id="house-robber",
-    title="Rob Houses Without Neighbours",
+    title="House Robber",
     difficulty="Medium",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -119,7 +119,7 @@ problem(
 
 problem(
     id="circular-robber",
-    title="Rob Houses Arranged in a Circle",
+    title="House Robber II",
     difficulty="Medium",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -166,7 +166,7 @@ problem(
 
 problem(
     id="fewest-coins",
-    title="Fewest Coins for an Amount",
+    title="Coin Change",
     difficulty="Medium",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -210,7 +210,7 @@ problem(
 
 problem(
     id="coin-combinations",
-    title="Ways to Make Change",
+    title="Coin Change II",
     difficulty="Medium",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -253,7 +253,7 @@ problem(
 
 problem(
     id="longest-rising-subsequence",
-    title="Longest Rising Subsequence",
+    title="Longest Increasing Subsequence",
     difficulty="Medium",
     topics=["Array", "Dynamic Programming", "Binary Search"],
     statement="""
@@ -305,7 +305,7 @@ problem(
 
 problem(
     id="longest-common-subsequence",
-    title="Longest Shared Subsequence",
+    title="Longest Common Subsequence",
     difficulty="Medium",
     topics=["String", "Dynamic Programming"],
     statement="""
@@ -353,7 +353,7 @@ problem(
 
 problem(
     id="edit-distance",
-    title="Fewest Edits Between Two Words",
+    title="Edit Distance",
     difficulty="Hard",
     topics=["String", "Dynamic Programming"],
     statement="""
@@ -406,7 +406,7 @@ problem(
 
 problem(
     id="word-split",
-    title="Split Into Dictionary Words",
+    title="Word Break",
     difficulty="Medium",
     topics=["String", "Dynamic Programming", "Hash Set"],
     statement="""
@@ -447,7 +447,7 @@ problem(
 
 problem(
     id="decode-digits",
-    title="Ways to Decode a Digit String",
+    title="Decode Ways",
     difficulty="Medium",
     topics=["String", "Dynamic Programming"],
     statement="""
@@ -494,7 +494,7 @@ problem(
 
 problem(
     id="equal-halves",
-    title="Split Into Two Equal Sums",
+    title="Partition Equal Subset Sum",
     difficulty="Medium",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -539,7 +539,7 @@ problem(
 
 problem(
     id="max-product-run",
-    title="Largest Product of a Run",
+    title="Maximum Product Subarray",
     difficulty="Medium",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -583,7 +583,7 @@ problem(
 
 problem(
     id="longest-palindrome-inside",
-    title="Longest Palindrome Inside a String",
+    title="Longest Palindromic Substring",
     difficulty="Medium",
     topics=["String", "Two Pointers", "Dynamic Programming"],
     statement="""
@@ -632,7 +632,7 @@ problem(
 
 problem(
     id="count-palindromes",
-    title="Count Palindromic Substrings",
+    title="Palindromic Substrings",
     difficulty="Medium",
     topics=["String", "Two Pointers"],
     statement="""
@@ -675,7 +675,7 @@ problem(
 
 problem(
     id="grid-paths",
-    title="Paths Across a Grid",
+    title="Unique Paths",
     difficulty="Medium",
     topics=["Math", "Dynamic Programming"],
     statement="""

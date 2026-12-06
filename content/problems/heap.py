@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="kth-largest",
-    title="The k-th Largest Value",
+    title="Kth Largest Element in an Array",
     difficulty="Medium",
     topics=["Array", "Heap", "Sorting"],
     statement="""
@@ -49,7 +49,7 @@ problem(
 
 problem(
     id="last-stone",
-    title="Smash the Heaviest Stones",
+    title="Last Stone Weight",
     difficulty="Easy",
     topics=["Array", "Heap", "Simulation"],
     statement="""
@@ -96,7 +96,7 @@ problem(
 
 problem(
     id="k-closest-points",
-    title="k Closest Points to the Origin",
+    title="K Closest Points to Origin",
     difficulty="Medium",
     topics=["Array", "Heap", "Geometry"],
     statement="""
@@ -141,7 +141,7 @@ problem(
 
 problem(
     id="merge-k-sorted-lists",
-    title="Merge k Sorted Chains",
+    title="Merge k Sorted Lists",
     difficulty="Hard",
     topics=["Linked List", "Heap", "Divide and Conquer"],
     statement="""
@@ -193,7 +193,7 @@ problem(
 
 problem(
     id="running-median",
-    title="Median of a Growing Stream",
+    title="Find Median from Data Stream",
     difficulty="Hard",
     topics=["Heap", "Design", "Data Stream"],
     design=True,
@@ -253,7 +253,7 @@ problem(
 
 problem(
     id="task-cooldown",
-    title="Schedule Tasks With a Cooldown",
+    title="Task Scheduler",
     difficulty="Medium",
     topics=["Array", "Greedy", "Heap", "Counting"],
     statement="""

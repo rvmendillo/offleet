@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="median-two-sorted",
-    title="Median of Two Sorted Lists",
+    title="Median of Two Sorted Arrays",
     difficulty="Hard",
     topics=["Array", "Binary Search"],
     statement="""
@@ -71,7 +71,7 @@ problem(
 
 problem(
     id="word-grid-many",
-    title="Find Many Words in a Letter Grid",
+    title="Word Search II",
     difficulty="Hard",
     topics=["Trie", "Backtracking", "Matrix"],
     statement="""
@@ -159,7 +159,7 @@ problem(
 
 problem(
     id="trip-itinerary",
-    title="Rebuild a Trip From Its Tickets",
+    title="Reconstruct Itinerary",
     difficulty="Hard",
     topics=["Graph", "Eulerian Path", "DFS"],
     statement="""
@@ -215,7 +215,7 @@ problem(
 
 problem(
     id="basic-calculator",
-    title="Evaluate Plus, Minus and Parentheses",
+    title="Basic Calculator",
     difficulty="Hard",
     topics=["String", "Stack", "Math"],
     statement="""
@@ -282,7 +282,7 @@ problem(
 
 problem(
     id="largest-square-ones",
-    title="Largest Square of Ones",
+    title="Maximal Square",
     difficulty="Medium",
     topics=["Matrix", "Dynamic Programming"],
     statement="""
@@ -331,7 +331,7 @@ problem(
 
 problem(
     id="longest-climb-grid",
-    title="Longest Climb in a Grid",
+    title="Longest Increasing Path in a Matrix",
     difficulty="Hard",
     topics=["Matrix", "DFS", "Memoization"],
     statement="""
@@ -402,7 +402,7 @@ problem(
 
 problem(
     id="signs-to-target",
-    title="Plus or Minus Signs to Hit a Target",
+    title="Target Sum",
     difficulty="Medium",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -453,7 +453,7 @@ problem(
 
 problem(
     id="grid-paths-blocked",
-    title="Paths Across a Grid With Walls",
+    title="Unique Paths II",
     difficulty="Medium",
     topics=["Matrix", "Dynamic Programming"],
     statement="""
@@ -507,7 +507,7 @@ problem(
 
 problem(
     id="cheapest-grid-path",
-    title="Cheapest Path Across a Grid",
+    title="Minimum Path Sum",
     difficulty="Medium",
     topics=["Matrix", "Dynamic Programming"],
     statement="""
@@ -561,7 +561,7 @@ problem(
 
 problem(
     id="alien-alphabet",
-    title="Recover an Alien Alphabet",
+    title="Alien Dictionary",
     difficulty="Hard",
     topics=["Graph", "Topological Sort", "String"],
     statement="""

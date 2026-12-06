@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="all-subsets",
-    title="Every Subset",
+    title="Subsets",
     difficulty="Medium",
     topics=["Array", "Backtracking"],
     statement="""
@@ -58,7 +58,7 @@ problem(
 
 problem(
     id="all-orderings",
-    title="Every Ordering",
+    title="Permutations",
     difficulty="Medium",
     topics=["Array", "Backtracking"],
     statement="""
@@ -120,7 +120,7 @@ problem(
 
 problem(
     id="combination-target",
-    title="Combinations Reaching a Target",
+    title="Combination Sum",
     difficulty="Medium",
     topics=["Array", "Backtracking"],
     statement="""
@@ -180,7 +180,7 @@ problem(
 
 problem(
     id="balanced-parentheses",
-    title="Every Balanced Bracket String",
+    title="Generate Parentheses",
     difficulty="Medium",
     topics=["String", "Backtracking"],
     statement="""
@@ -234,7 +234,7 @@ problem(
 
 problem(
     id="phone-letters",
-    title="Letters From Phone Digits",
+    title="Letter Combinations of a Phone Number",
     difficulty="Medium",
     topics=["String", "Backtracking"],
     statement="""
@@ -290,7 +290,7 @@ problem(
 
 problem(
     id="grid-word-search",
-    title="Find a Word in a Letter Grid",
+    title="Word Search",
     difficulty="Medium",
     topics=["Matrix", "Backtracking", "DFS"],
     statement="""
@@ -348,7 +348,7 @@ problem(
 
 problem(
     id="queens-count",
-    title="Peaceful Queens",
+    title="N-Queens II",
     difficulty="Hard",
     topics=["Backtracking"],
     statement="""

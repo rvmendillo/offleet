@@ -5,7 +5,7 @@ T = "ARGS['root']"
 
 problem(
     id="tree-depth",
-    title="How Deep Is the Tree?",
+    title="Maximum Depth of Binary Tree",
     difficulty="Easy",
     topics=["Tree", "DFS", "Recursion"],
     statement="""
@@ -44,7 +44,7 @@ problem(
 
 problem(
     id="mirror-tree",
-    title="Mirror a Binary Tree",
+    title="Invert Binary Tree",
     difficulty="Easy",
     topics=["Tree", "DFS", "Recursion"],
     statement="""
@@ -82,7 +82,7 @@ problem(
 
 problem(
     id="same-tree",
-    title="Are Two Trees Identical?",
+    title="Same Tree",
     difficulty="Easy",
     topics=["Tree", "DFS", "Two Pointers"],
     statement="""
@@ -117,7 +117,7 @@ problem(
 
 problem(
     id="symmetric-tree",
-    title="Is the Tree Symmetric?",
+    title="Symmetric Tree",
     difficulty="Easy",
     topics=["Tree", "DFS", "Two Pointers"],
     patterns=["two-pointers"],
@@ -159,7 +159,7 @@ problem(
 
 problem(
     id="level-by-level",
-    title="Read a Tree Level by Level",
+    title="Binary Tree Level Order Traversal",
     difficulty="Medium",
     topics=["Tree", "BFS", "Queue"],
     statement="""
@@ -214,7 +214,7 @@ problem(
 
 problem(
     id="valid-search-tree",
-    title="Is It a Valid Search Tree?",
+    title="Validate Binary Search Tree",
     difficulty="Medium",
     topics=["Tree", "DFS", "Binary Search Tree"],
     statement="""
@@ -257,7 +257,7 @@ problem(
 
 problem(
     id="bst-split-point",
-    title="Lowest Common Ancestor in a Search Tree",
+    title="Lowest Common Ancestor of a BST",
     difficulty="Medium",
     topics=["Tree", "Binary Search Tree"],
     statement="""
@@ -303,7 +303,7 @@ problem(
 
 problem(
     id="kth-smallest-bst",
-    title="k-th Smallest in a Search Tree",
+    title="Kth Smallest Element in a BST",
     difficulty="Medium",
     topics=["Tree", "Binary Search Tree", "Stack"],
     statement="""
@@ -352,7 +352,7 @@ problem(
 
 problem(
     id="tree-diameter",
-    title="Longest Path Between Two Nodes",
+    title="Diameter of Binary Tree",
     difficulty="Easy",
     topics=["Tree", "DFS"],
     statement="""
@@ -406,7 +406,7 @@ problem(
 
 problem(
     id="balanced-tree",
-    title="Is the Tree Balanced?",
+    title="Balanced Binary Tree",
     difficulty="Easy",
     topics=["Tree", "DFS"],
     statement="""
@@ -454,7 +454,7 @@ problem(
 
 problem(
     id="right-side-view",
-    title="What You See From the Right",
+    title="Binary Tree Right Side View",
     difficulty="Medium",
     topics=["Tree", "BFS"],
     statement="""
@@ -507,7 +507,7 @@ problem(
 
 problem(
     id="root-to-leaf-sum",
-    title="Root-to-Leaf Path With a Target Sum",
+    title="Path Sum",
     difficulty="Easy",
     topics=["Tree", "DFS"],
     statement="""
@@ -547,7 +547,7 @@ problem(
 
 problem(
     id="bst-pair-sum",
-    title="Two Values in a Search Tree That Sum to k",
+    title="Two Sum IV - Input is a BST",
     difficulty="Easy",
     topics=["Tree", "Binary Search Tree", "Two Pointers"],
     patterns=["tree"],
@@ -614,7 +614,7 @@ problem(
 
 problem(
     id="rebuild-tree",
-    title="Rebuild a Tree From Two Walks",
+    title="Construct Binary Tree from Preorder and Inorder",
     difficulty="Medium",
     topics=["Tree", "Hash Map", "Divide and Conquer"],
     statement="""
@@ -673,7 +673,7 @@ problem(
 
 problem(
     id="max-path-sum",
-    title="Best Path Sum Anywhere in a Tree",
+    title="Binary Tree Maximum Path Sum",
     difficulty="Hard",
     topics=["Tree", "DFS", "Dynamic Programming"],
     statement="""
@@ -730,7 +730,7 @@ problem(
 
 problem(
     id="good-nodes",
-    title="Count Nodes Nobody Above Beats",
+    title="Count Good Nodes in Binary Tree",
     difficulty="Medium",
     topics=["Tree", "DFS"],
     statement="""
@@ -773,7 +773,7 @@ problem(
 
 problem(
     id="sorted-to-bst",
-    title="Balanced Search Tree From a Sorted List",
+    title="Convert Sorted Array to BST",
     difficulty="Easy",
     topics=["Tree", "Binary Search Tree", "Divide and Conquer"],
     statement="""

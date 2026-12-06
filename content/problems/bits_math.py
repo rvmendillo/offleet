@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="lone-number",
-    title="The Number Without a Twin",
+    title="Single Number",
     difficulty="Easy",
     topics=["Array", "Bit Manipulation"],
     statement="""
@@ -40,7 +40,7 @@ problem(
 
 problem(
     id="count-set-bits",
-    title="Count the 1 Bits",
+    title="Number of 1 Bits",
     difficulty="Easy",
     topics=["Bit Manipulation"],
     statement="""
@@ -78,7 +78,7 @@ problem(
 
 problem(
     id="bit-counts-up-to-n",
-    title="Bit Counts From 0 to n",
+    title="Counting Bits",
     difficulty="Easy",
     topics=["Bit Manipulation", "Dynamic Programming"],
     statement="""
@@ -116,7 +116,7 @@ problem(
 
 problem(
     id="missing-from-range",
-    title="The Missing Number",
+    title="Missing Number",
     difficulty="Easy",
     topics=["Array", "Math", "Bit Manipulation"],
     statement="""
@@ -155,7 +155,7 @@ problem(
 
 problem(
     id="power-of-two",
-    title="Is It a Power of Two?",
+    title="Power of Two",
     difficulty="Easy",
     topics=["Bit Manipulation", "Math"],
     statement="""
@@ -187,7 +187,7 @@ problem(
 
 problem(
     id="add-without-plus",
-    title="Add Without the Plus Sign",
+    title="Sum of Two Integers",
     difficulty="Medium",
     topics=["Bit Manipulation", "Math"],
     statement="""
@@ -230,7 +230,7 @@ problem(
 
 problem(
     id="reverse-digits",
-    title="Reverse the Digits",
+    title="Reverse Integer",
     difficulty="Medium",
     topics=["Math"],
     statement="""
@@ -274,7 +274,7 @@ problem(
 
 problem(
     id="happy-number",
-    title="Does the Digit-Square Chain Reach 1?",
+    title="Happy Number",
     difficulty="Easy",
     topics=["Math", "Fast & Slow Pointers"],
     statement="""
@@ -321,7 +321,7 @@ problem(
 
 problem(
     id="number-palindrome",
-    title="Does the Number Read the Same Backwards?",
+    title="Palindrome Number",
     difficulty="Easy",
     topics=["Math", "Two Pointers"],
     statement="""
@@ -362,7 +362,7 @@ problem(
 
 problem(
     id="fast-power",
-    title="Raise to a Power Quickly",
+    title="Pow(x, n)",
     difficulty="Medium",
     topics=["Math", "Recursion"],
     statement="""

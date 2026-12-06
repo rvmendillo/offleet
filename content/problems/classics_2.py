@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="cheapest-flights-k-stops",
-    title="Cheapest Trip With Few Stops",
+    title="Cheapest Flights Within K Stops",
     difficulty="Medium",
     topics=["Graph", "Dynamic Programming", "Bellman-Ford"],
     statement="""
@@ -58,7 +58,7 @@ problem(
 
 problem(
     id="connect-points-cheapest",
-    title="Cheapest Way to Wire Every Point",
+    title="Min Cost to Connect All Points",
     difficulty="Medium",
     topics=["Graph", "Minimum Spanning Tree"],
     statement="""
@@ -122,7 +122,7 @@ problem(
 
 problem(
     id="pattern-match-dot-star",
-    title="Match With Dot and Star",
+    title="Regular Expression Matching",
     difficulty="Hard",
     topics=["String", "Dynamic Programming"],
     statement="""
@@ -179,7 +179,7 @@ problem(
 
 problem(
     id="burst-balloons",
-    title="Most Coins From Bursting Balloons",
+    title="Burst Balloons",
     difficulty="Hard",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -235,7 +235,7 @@ problem(
 
 problem(
     id="interleave-strings",
-    title="Weave Two Strings Into a Third",
+    title="Interleaving String",
     difficulty="Medium",
     topics=["String", "Dynamic Programming"],
     statement="""
@@ -296,7 +296,7 @@ problem(
 
 problem(
     id="distinct-subsequence-count",
-    title="Count Ways to Spell a Word Inside Another",
+    title="Distinct Subsequences",
     difficulty="Hard",
     topics=["String", "Dynamic Programming"],
     statement="""
@@ -343,7 +343,7 @@ problem(
 
 problem(
     id="rising-water-swim",
-    title="Swim Out as the Water Rises",
+    title="Swim in Rising Water",
     difficulty="Hard",
     topics=["Graph", "Heap", "Matrix"],
     statement="""
@@ -412,7 +412,7 @@ problem(
 
 problem(
     id="no-twin-neighbours",
-    title="Rearrange So No Letter Touches Its Twin",
+    title="Reorganize String (Possible?)",
     difficulty="Medium",
     topics=["String", "Greedy", "Counting"],
     statement="""
@@ -455,7 +455,7 @@ problem(
 
 problem(
     id="straight-hands",
-    title="Split Cards Into Straights",
+    title="Hand of Straights",
     difficulty="Medium",
     topics=["Array", "Greedy", "Hash Map"],
     statement="""
@@ -514,7 +514,7 @@ problem(
 
 problem(
     id="wildcard-brackets",
-    title="Brackets With Wildcards",
+    title="Valid Parenthesis String",
     difficulty="Medium",
     topics=["String", "Greedy"],
     statement="""
@@ -563,7 +563,7 @@ problem(
 
 problem(
     id="mini-max-sum",
-    title="Smallest and Largest Four-Card Sums",
+    title="Mini-Max Sum",
     difficulty="Easy",
     topics=["Array", "Math"],
     statement="""
@@ -603,7 +603,7 @@ problem(
 
 problem(
     id="tallest-candles",
-    title="How Many Tallest Candles?",
+    title="Birthday Cake Candles",
     difficulty="Easy",
     topics=["Array"],
     statement="""
@@ -649,7 +649,7 @@ problem(
 
 problem(
     id="compare-ratings",
-    title="Score Two Reviewers Category by Category",
+    title="Compare the Triplets",
     difficulty="Easy",
     topics=["Array"],
     statement="""

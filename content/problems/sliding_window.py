@@ -11,7 +11,7 @@ R_OR = "locals().get('right', {d})"
 
 problem(
     id="shortest-sum-at-least",
-    title="Shortest Run Reaching a Target",
+    title="Minimum Size Subarray Sum",
     difficulty="Medium",
     topics=["Array", "Sliding Window", "Prefix Sum"],
     statement="""
@@ -62,7 +62,7 @@ problem(
 
 problem(
     id="longest-unique-substring",
-    title="Longest Stretch Without Repeats",
+    title="Longest Substring Without Repeating Characters",
     difficulty="Medium",
     topics=["String", "Sliding Window", "Hash Map"],
     statement="""
@@ -148,7 +148,7 @@ problem(
 
 problem(
     id="best-k-window-sum",
-    title="Best Sum of k in a Row",
+    title="Maximum Average Subarray I",
     difficulty="Easy",
     topics=["Array", "Sliding Window"],
     statement="""
@@ -196,7 +196,7 @@ problem(
 
 problem(
     id="longest-after-replacements",
-    title="Longest Same-Letter Run With k Changes",
+    title="Longest Repeating Character Replacement",
     difficulty="Medium",
     topics=["String", "Sliding Window", "Hash Map"],
     statement="""
@@ -246,7 +246,7 @@ problem(
 
 problem(
     id="contains-permutation",
-    title="Scrambled Copy Inside",
+    title="Permutation in String",
     difficulty="Medium",
     topics=["String", "Sliding Window", "Hash Map"],
     statement="""
@@ -300,7 +300,7 @@ problem(
 
 problem(
     id="anagram-starts",
-    title="Every Anagram Position",
+    title="Find All Anagrams in a String",
     difficulty="Medium",
     topics=["String", "Sliding Window", "Hash Map"],
     statement="""
@@ -351,7 +351,7 @@ problem(
 
 problem(
     id="smallest-covering-window",
-    title="Smallest Window Covering All Letters",
+    title="Minimum Window Substring",
     difficulty="Hard",
     topics=["String", "Sliding Window", "Hash Map"],
     statement="""
@@ -413,7 +413,7 @@ problem(
 
 problem(
     id="ones-after-flips",
-    title="Longest Ones With k Flips",
+    title="Max Consecutive Ones III",
     difficulty="Medium",
     topics=["Array", "Sliding Window"],
     statement="""
@@ -462,7 +462,7 @@ problem(
 
 problem(
     id="two-kinds-longest",
-    title="Two Baskets of Fruit",
+    title="Fruit Into Baskets",
     difficulty="Medium",
     topics=["Array", "Sliding Window", "Hash Map"],
     statement="""
@@ -516,7 +516,7 @@ problem(
 
 problem(
     id="at-most-k-distinct",
-    title="Longest Run With At Most k Letters",
+    title="Longest Substring with At Most K Distinct Characters",
     difficulty="Medium",
     topics=["String", "Sliding Window", "Hash Map"],
     statement="""
@@ -565,7 +565,7 @@ problem(
 
 problem(
     id="small-product-subarrays",
-    title="Count Runs With a Small Product",
+    title="Subarray Product Less Than K",
     difficulty="Medium",
     topics=["Array", "Sliding Window"],
     statement="""
@@ -615,7 +615,7 @@ problem(
 
 problem(
     id="window-maximums",
-    title="Maximum of Every Window",
+    title="Sliding Window Maximum",
     difficulty="Hard",
     topics=["Array", "Sliding Window", "Monotonic Queue"],
     statement="""
@@ -673,7 +673,7 @@ problem(
 
 problem(
     id="best-trade",
-    title="Best Single Trade",
+    title="Best Time to Buy and Sell Stock",
     difficulty="Easy",
     topics=["Array", "Sliding Window", "Two Pointers"],
     patterns=["two-pointers"],
@@ -720,7 +720,7 @@ problem(
 
 problem(
     id="nearby-duplicate",
-    title="Repeat Within Distance k",
+    title="Contains Duplicate II",
     difficulty="Easy",
     topics=["Array", "Sliding Window", "Hash Set"],
     statement="""
@@ -768,7 +768,7 @@ problem(
 
 problem(
     id="most-vowels-window",
-    title="Most Vowels in a Window",
+    title="Maximum Number of Vowels in a Substring",
     difficulty="Medium",
     topics=["String", "Sliding Window"],
     statement="""
@@ -815,7 +815,7 @@ problem(
 
 problem(
     id="best-contiguous-sum",
-    title="Best Contiguous Sum",
+    title="Maximum Subarray",
     difficulty="Medium",
     topics=["Array", "Sliding Window", "Dynamic Programming"],
     patterns=["dp"],
@@ -862,7 +862,7 @@ problem(
 
 problem(
     id="card-points",
-    title="Take Cards From Both Ends",
+    title="Maximum Points You Can Obtain from Cards",
     difficulty="Medium",
     topics=["Array", "Sliding Window", "Prefix Sum"],
     statement="""
@@ -916,7 +916,7 @@ problem(
 
 problem(
     id="max-frequency-k-raises",
-    title="Most Equal Values With k Raises",
+    title="Frequency of the Most Frequent Element",
     difficulty="Medium",
     topics=["Array", "Sliding Window", "Sorting", "Greedy"],
     statement="""
@@ -968,7 +968,7 @@ problem(
 
 problem(
     id="exactly-k-odd",
-    title="Runs With Exactly k Odd Numbers",
+    title="Count Number of Nice Subarrays",
     difficulty="Medium",
     topics=["Array", "Sliding Window", "Math"],
     statement="""

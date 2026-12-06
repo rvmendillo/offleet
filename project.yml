@@ -14,10 +14,10 @@ packages:
     exactVersion: 3.1.0
 settings:
   base:
-    # AdMob: Google's test IDs; release builds pass production IDs (see docs/ADS.md)
-    ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
-    ADMOB_BANNER_ID: ca-app-pub-3940256099942544/2435281174
-    ADMOB_INTERSTITIAL_ID: ca-app-pub-3940256099942544/4411468910
+    # AdMob production IDs for the ComputerCyantist iOS app (see docs/ADS.md)
+    ADMOB_APP_ID: ca-app-pub-2764496701411097~4717176338
+    ADMOB_BANNER_ID: ca-app-pub-2764496701411097/8751469317
+    ADMOB_INTERSTITIAL_ID: ca-app-pub-2764496701411097/2091012996
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"

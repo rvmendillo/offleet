@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="rotate-square",
-    title="Rotate an Image a Quarter Turn",
+    title="Rotate Image",
     difficulty="Medium",
     topics=["Matrix", "Two Pointers", "Math"],
     statement="""
@@ -46,7 +46,7 @@ problem(
 
 problem(
     id="spiral-read",
-    title="Read a Matrix in a Spiral",
+    title="Spiral Matrix",
     difficulty="Medium",
     topics=["Matrix", "Simulation"],
     statement="""
@@ -101,7 +101,7 @@ problem(
 
 problem(
     id="zero-rows-columns",
-    title="Spread Zeros to Rows and Columns",
+    title="Set Matrix Zeroes",
     difficulty="Medium",
     topics=["Matrix", "Hash Set"],
     statement="""
@@ -162,7 +162,7 @@ problem(
 
 problem(
     id="staircase-search",
-    title="Search a Row- and Column-Sorted Grid",
+    title="Search a 2D Matrix II",
     difficulty="Medium",
     topics=["Matrix", "Two Pointers", "Binary Search"],
     patterns=["two-pointers"],

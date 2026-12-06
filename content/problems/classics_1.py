@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="shared-prefix",
-    title="Shared Start of Every Word",
+    title="Longest Common Prefix",
     difficulty="Easy",
     topics=["String"],
     statement="""
@@ -48,7 +48,7 @@ problem(
 
 problem(
     id="add-one-digits",
-    title="Add One to a Digit List",
+    title="Plus One",
     difficulty="Easy",
     topics=["Array", "Math"],
     statement="""
@@ -93,7 +93,7 @@ problem(
 
 problem(
     id="pascal-row",
-    title="One Row of Pascal's Triangle",
+    title="Pascal's Triangle II",
     difficulty="Easy",
     topics=["Array", "Dynamic Programming"],
     statement="""
@@ -138,7 +138,7 @@ problem(
 
 problem(
     id="many-trades-profit",
-    title="Profit From Many Trades",
+    title="Best Time to Buy and Sell Stock II",
     difficulty="Medium",
     topics=["Array", "Greedy"],
     statement="""
@@ -179,7 +179,7 @@ problem(
 
 problem(
     id="sudoku-legal",
-    title="Is the Sudoku Board Legal?",
+    title="Valid Sudoku",
     difficulty="Medium",
     topics=["Array", "Hash Set", "Matrix"],
     statement="""
@@ -253,7 +253,7 @@ problem(
 
 problem(
     id="friend-circles",
-    title="Count the Friend Circles",
+    title="Number of Provinces",
     difficulty="Medium",
     topics=["Graph", "Union-Find"],
     statement="""
@@ -321,7 +321,7 @@ problem(
 
 problem(
     id="subsets-with-repeats",
-    title="Every Subset When Values Repeat",
+    title="Subsets II",
     difficulty="Medium",
     topics=["Array", "Backtracking"],
     statement="""
@@ -382,7 +382,7 @@ problem(
 
 problem(
     id="combos-use-once",
-    title="Combinations Using Each Value Once",
+    title="Combination Sum II",
     difficulty="Medium",
     topics=["Array", "Backtracking"],
     statement="""
@@ -450,7 +450,7 @@ problem(
 
 problem(
     id="palindrome-splits",
-    title="Split Into Palindromes Every Way",
+    title="Palindrome Partitioning",
     difficulty="Medium",
     topics=["String", "Backtracking"],
     statement="""
@@ -517,7 +517,7 @@ problem(
 
 problem(
     id="hike-valleys",
-    title="Valleys on a Hike",
+    title="Counting Valleys",
     difficulty="Easy",
     topics=["String", "Simulation"],
     statement="""
@@ -562,7 +562,7 @@ problem(
 
 problem(
     id="sock-pairs",
-    title="Matching Pairs of Socks",
+    title="Sales by Match (Sock Pairs)",
     difficulty="Easy",
     topics=["Array", "Hash Map"],
     statement="""
@@ -609,7 +609,7 @@ problem(
 
 problem(
     id="diagonal-gap",
-    title="Gap Between the Diagonals",
+    title="Diagonal Difference",
     difficulty="Easy",
     topics=["Array", "Matrix"],
     statement="""
@@ -653,7 +653,7 @@ problem(
 
 problem(
     id="longest-valid-brackets",
-    title="Longest Well-Formed Bracket Run",
+    title="Longest Valid Parentheses",
     difficulty="Hard",
     topics=["String", "Stack"],
     statement="""
@@ -709,7 +709,7 @@ problem(
 
 problem(
     id="spiral-fill",
-    title="Fill a Square in a Spiral",
+    title="Spiral Matrix II",
     difficulty="Medium",
     topics=["Array", "Matrix", "Simulation"],
     statement="""

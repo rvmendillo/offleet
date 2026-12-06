@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="reverse-list",
-    title="Reverse a Linked List",
+    title="Reverse Linked List",
     difficulty="Easy",
     topics=["Linked List", "Two Pointers"],
     statement="""
@@ -48,7 +48,7 @@ problem(
 
 problem(
     id="merge-sorted-lists",
-    title="Merge Two Sorted Chains",
+    title="Merge Two Sorted Lists",
     difficulty="Easy",
     topics=["Linked List", "Two Pointers"],
     statement="""
@@ -97,7 +97,7 @@ problem(
 
 problem(
     id="has-loop",
-    title="Does the Chain Loop?",
+    title="Linked List Cycle",
     difficulty="Easy",
     topics=["Linked List", "Fast & Slow Pointers"],
     cycle=True,
@@ -144,7 +144,7 @@ problem(
 
 problem(
     id="loop-entrance",
-    title="Where the Loop Begins",
+    title="Linked List Cycle II",
     difficulty="Medium",
     topics=["Linked List", "Fast & Slow Pointers"],
     cycle=True,
@@ -198,7 +198,7 @@ problem(
 
 problem(
     id="middle-node",
-    title="Middle of the Chain",
+    title="Middle of the Linked List",
     difficulty="Easy",
     topics=["Linked List", "Fast & Slow Pointers"],
     statement="""
@@ -235,7 +235,7 @@ problem(
 
 problem(
     id="remove-kth-from-end",
-    title="Remove the k-th Node From the End",
+    title="Remove Nth Node From End of List",
     difficulty="Medium",
     topics=["Linked List", "Two Pointers"],
     statement="""
@@ -280,7 +280,7 @@ problem(
 
 problem(
     id="palindrome-chain",
-    title="Does the Chain Read the Same Backwards?",
+    title="Palindrome Linked List",
     difficulty="Easy",
     topics=["Linked List", "Fast & Slow Pointers", "Two Pointers"],
     statement="""
@@ -334,7 +334,7 @@ problem(
 
 problem(
     id="interleave-halves",
-    title="Weave the Chain From Both Ends",
+    title="Reorder List",
     difficulty="Medium",
     topics=["Linked List", "Fast & Slow Pointers", "Two Pointers"],
     out="arg0",
@@ -387,7 +387,7 @@ problem(
 
 problem(
     id="add-digit-chains",
-    title="Add Two Numbers Stored as Chains",
+    title="Add Two Numbers",
     difficulty="Medium",
     topics=["Linked List", "Math"],
     statement="""
@@ -440,7 +440,7 @@ problem(
 
 problem(
     id="dedupe-sorted-chain",
-    title="Remove Repeats From a Sorted Chain",
+    title="Remove Duplicates from Sorted List",
     difficulty="Easy",
     topics=["Linked List"],
     statement="""
@@ -483,7 +483,7 @@ problem(
 
 problem(
     id="odd-then-even",
-    title="Odd Positions, Then Even Positions",
+    title="Odd Even Linked List",
     difficulty="Medium",
     topics=["Linked List", "Two Pointers"],
     statement="""
@@ -535,7 +535,7 @@ problem(
 
 problem(
     id="rotate-chain",
-    title="Rotate a Chain to the Right",
+    title="Rotate List",
     difficulty="Medium",
     topics=["Linked List", "Two Pointers"],
     statement="""
@@ -589,7 +589,7 @@ problem(
 
 problem(
     id="swap-neighbours",
-    title="Swap Every Two Nodes",
+    title="Swap Nodes in Pairs",
     difficulty="Medium",
     topics=["Linked List", "Two Pointers"],
     statement="""
@@ -633,7 +633,7 @@ problem(
 
 problem(
     id="reverse-in-groups",
-    title="Reverse Every k Nodes",
+    title="Reverse Nodes in k-Group",
     difficulty="Hard",
     topics=["Linked List", "Two Pointers"],
     statement="""

@@ -5,7 +5,7 @@ BS_VIZ = dict(arr="nums", ptr={"lo": "lo", "mid": "mid", "hi": "hi"}, win=("lo",
 
 problem(
     id="binary-search",
-    title="Find a Value in a Sorted List",
+    title="Binary Search",
     difficulty="Easy",
     topics=["Array", "Binary Search"],
     statement="""
@@ -56,7 +56,7 @@ problem(
 
 problem(
     id="insert-position",
-    title="Where Would It Go?",
+    title="Search Insert Position",
     difficulty="Easy",
     topics=["Array", "Binary Search"],
     statement="""
@@ -104,7 +104,7 @@ problem(
 
 problem(
     id="first-and-last",
-    title="First and Last Position of a Value",
+    title="First and Last Position in Sorted Array",
     difficulty="Medium",
     topics=["Array", "Binary Search"],
     statement="""
@@ -163,7 +163,7 @@ problem(
 
 problem(
     id="rotated-search",
-    title="Search a Rotated Sorted List",
+    title="Search in Rotated Sorted Array",
     difficulty="Medium",
     topics=["Array", "Binary Search"],
     statement="""
@@ -225,7 +225,7 @@ problem(
 
 problem(
     id="rotated-minimum",
-    title="Smallest Value After Rotation",
+    title="Find Minimum in Rotated Sorted Array",
     difficulty="Medium",
     topics=["Array", "Binary Search"],
     statement="""
@@ -270,7 +270,7 @@ problem(
 
 problem(
     id="integer-square-root",
-    title="Whole-Number Square Root",
+    title="Sqrt(x)",
     difficulty="Easy",
     topics=["Math", "Binary Search"],
     statement="""
@@ -317,7 +317,7 @@ problem(
 
 problem(
     id="snack-speed",
-    title="Slowest Snacking Speed",
+    title="Koko Eating Bananas",
     difficulty="Medium",
     topics=["Array", "Binary Search"],
     statement="""
@@ -370,7 +370,7 @@ problem(
 
 problem(
     id="ship-capacity",
-    title="Smallest Truck for the Deadline",
+    title="Capacity to Ship Packages Within D Days",
     difficulty="Medium",
     topics=["Array", "Binary Search", "Greedy"],
     statement="""
@@ -429,7 +429,7 @@ problem(
 
 problem(
     id="find-a-peak",
-    title="Find a Peak",
+    title="Find Peak Element",
     difficulty="Medium",
     topics=["Array", "Binary Search"],
     statement="""
@@ -475,7 +475,7 @@ problem(
 
 problem(
     id="search-sorted-grid",
-    title="Search a Fully Sorted Grid",
+    title="Search a 2D Matrix",
     difficulty="Medium",
     topics=["Matrix", "Binary Search"],
     statement="""

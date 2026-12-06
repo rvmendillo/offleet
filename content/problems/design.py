@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="prefix-tree",
-    title="Build a Prefix Tree",
+    title="Implement Trie (Prefix Tree)",
     difficulty="Medium",
     topics=["Trie", "Design", "String"],
     design=True,
@@ -78,7 +78,7 @@ problem(
 
 problem(
     id="wildcard-dictionary",
-    title="Dictionary With Wildcards",
+    title="Design Add and Search Words",
     difficulty="Medium",
     topics=["Trie", "Design", "DFS"],
     design=True,
@@ -149,7 +149,7 @@ problem(
 
 problem(
     id="stream-average",
-    title="Moving Average of a Stream",
+    title="Moving Average from Data Stream",
     difficulty="Easy",
     topics=["Design", "Sliding Window", "Queue"],
     design=True,
@@ -202,7 +202,7 @@ problem(
 
 problem(
     id="hit-counter",
-    title="Hits in the Last Five Minutes",
+    title="Design Hit Counter",
     difficulty="Medium",
     topics=["Design", "Sliding Window", "Queue"],
     design=True,

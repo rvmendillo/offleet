@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="can-reach-end",
-    title="Can You Hop to the End?",
+    title="Jump Game",
     difficulty="Medium",
     topics=["Array", "Greedy"],
     statement="""
@@ -45,7 +45,7 @@ problem(
 
 problem(
     id="fewest-hops",
-    title="Fewest Hops to the End",
+    title="Jump Game II",
     difficulty="Medium",
     topics=["Array", "Greedy", "Sliding Window"],
     patterns=["sliding-window"],
@@ -88,7 +88,7 @@ problem(
 
 problem(
     id="gas-loop",
-    title="Where to Start a Fuel Loop",
+    title="Gas Station",
     difficulty="Medium",
     topics=["Array", "Greedy"],
     statement="""
@@ -134,7 +134,7 @@ problem(
 
 problem(
     id="label-partitions",
-    title="Split So Each Letter Stays in One Part",
+    title="Partition Labels",
     difficulty="Medium",
     topics=["String", "Greedy", "Two Pointers"],
     patterns=["two-pointers"],
@@ -184,7 +184,7 @@ problem(
 
 problem(
     id="cookie-matching",
-    title="Hand Out Cookies",
+    title="Assign Cookies",
     difficulty="Easy",
     topics=["Array", "Greedy", "Two Pointers", "Sorting"],
     patterns=["two-pointers"],

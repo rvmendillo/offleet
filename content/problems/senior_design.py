@@ -5,7 +5,7 @@ category("system-design")
 
 problem(
     id="lru-cache",
-    title="Least-Recently-Used Cache",
+    title="LRU Cache",
     difficulty="Medium",
     topics=["System Design", "Design", "Hash Map", "Linked List"],
     design=True,
@@ -70,7 +70,7 @@ problem(
 
 problem(
     id="lfu-cache",
-    title="Least-Frequently-Used Cache",
+    title="LFU Cache",
     difficulty="Hard",
     topics=["System Design", "Design", "Hash Map"],
     design=True,

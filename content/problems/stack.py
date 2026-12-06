@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="matching-brackets",
-    title="Brackets That Match",
+    title="Valid Parentheses",
     difficulty="Easy",
     topics=["String", "Stack"],
     statement="""
@@ -55,7 +55,7 @@ problem(
 
 problem(
     id="min-stack",
-    title="Stack With Instant Minimum",
+    title="Min Stack",
     difficulty="Medium",
     topics=["Stack", "Design"],
     design=True,
@@ -114,7 +114,7 @@ problem(
 
 problem(
     id="postfix-calculator",
-    title="Postfix Calculator",
+    title="Evaluate Reverse Polish Notation",
     difficulty="Medium",
     topics=["Array", "Stack", "Math"],
     statement="""
@@ -165,7 +165,7 @@ problem(
 
 problem(
     id="days-until-warmer",
-    title="Days Until a Warmer Day",
+    title="Daily Temperatures",
     difficulty="Medium",
     topics=["Array", "Monotonic Stack"],
     statement="""
@@ -217,7 +217,7 @@ problem(
 
 problem(
     id="next-greater-circular",
-    title="Next Bigger Value in a Circle",
+    title="Next Greater Element II",
     difficulty="Medium",
     topics=["Array", "Monotonic Stack"],
     statement="""
@@ -270,7 +270,7 @@ problem(
 
 problem(
     id="biggest-rectangle-bars",
-    title="Biggest Rectangle in a Bar Chart",
+    title="Largest Rectangle in Histogram",
     difficulty="Hard",
     topics=["Array", "Monotonic Stack"],
     statement="""
@@ -325,7 +325,7 @@ problem(
 
 problem(
     id="decode-repeats",
-    title="Expand Repeated Groups",
+    title="Decode String",
     difficulty="Medium",
     topics=["String", "Stack", "Recursion"],
     statement="""
@@ -385,7 +385,7 @@ problem(
 
 problem(
     id="collapse-pairs",
-    title="Collapse Adjacent Twins",
+    title="Remove All Adjacent Duplicates in String",
     difficulty="Easy",
     topics=["String", "Stack", "Two Pointers"],
     statement="""
@@ -463,7 +463,7 @@ problem(
 
 problem(
     id="tidy-path",
-    title="Tidy a File Path",
+    title="Simplify Path",
     difficulty="Medium",
     topics=["String", "Stack"],
     statement="""
@@ -510,7 +510,7 @@ problem(
 
 problem(
     id="rock-collisions",
-    title="Colliding Rocks",
+    title="Asteroid Collision",
     difficulty="Medium",
     topics=["Array", "Stack", "Simulation"],
     statement="""
@@ -568,7 +568,7 @@ problem(
 
 problem(
     id="convoy-count",
-    title="How Many Convoys Arrive",
+    title="Car Fleet",
     difficulty="Medium",
     topics=["Array", "Stack", "Sorting"],
     statement="""

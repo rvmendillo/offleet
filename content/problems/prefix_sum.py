@@ -3,7 +3,7 @@ from dsl import problem, approach, viz
 
 problem(
     id="range-sum-queries",
-    title="Instant Range Sums",
+    title="Range Sum Query - Immutable",
     difficulty="Easy",
     topics=["Array", "Prefix Sum", "Design"],
     design=True,
@@ -52,7 +52,7 @@ problem(
 
 problem(
     id="subarrays-sum-to-k",
-    title="Count Runs Summing to k",
+    title="Subarray Sum Equals K",
     difficulty="Medium",
     topics=["Array", "Prefix Sum", "Hash Map"],
     statement="""
@@ -100,7 +100,7 @@ problem(
 
 problem(
     id="balance-index",
-    title="Balance Point of an Array",
+    title="Find Pivot Index",
     difficulty="Easy",
     topics=["Array", "Prefix Sum"],
     statement="""
@@ -146,7 +146,7 @@ problem(
 
 problem(
     id="equal-zeros-ones",
-    title="Longest Run With Equal 0s and 1s",
+    title="Contiguous Array",
     difficulty="Medium",
     topics=["Array", "Prefix Sum", "Hash Map"],
     statement="""
@@ -196,7 +196,7 @@ problem(
 
 problem(
     id="sums-divisible-by-k",
-    title="Runs With Sum Divisible by k",
+    title="Subarray Sums Divisible by K",
     difficulty="Medium",
     topics=["Array", "Prefix Sum", "Hash Map", "Math"],
     statement="""
@@ -245,7 +245,7 @@ problem(
 
 problem(
     id="seat-bookings",
-    title="Seats Booked per Flight",
+    title="Corporate Flight Bookings",
     difficulty="Medium",
     topics=["Array", "Prefix Sum", "Difference Array"],
     statement="""
