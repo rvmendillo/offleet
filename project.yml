@@ -13,9 +13,13 @@ packages:
     url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git
     exactVersion: 3.1.0
   # optional on-device coding models (Apple MLX on Metal)
+  # newest releases that still build with Swift 6.2 (Xcode 26.3); mlx-swift 0.31.5+ needs Swift 6.3
   MLXSwiftLM:
     url: https://github.com/ml-explore/mlx-swift-lm
-    exactVersion: 3.33.0
+    exactVersion: 3.31.4
+  MLXSwift:
+    url: https://github.com/ml-explore/mlx-swift
+    exactVersion: 0.31.4
   SwiftHuggingFace:
     url: https://github.com/huggingface/swift-huggingface
     from: 0.9.0
@@ -90,6 +94,8 @@ targets:
         product: MLXLMCommon
       - package: MLXSwiftLM
         product: MLXHuggingFace
+      - package: MLXSwift
+        product: MLX
       - package: SwiftHuggingFace
         product: HuggingFace
       - package: SwiftTransformers
