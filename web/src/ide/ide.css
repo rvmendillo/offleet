@@ -196,3 +196,9 @@ pre.stdout { color: var(--panel-fg); max-height: 220px; overflow: auto; }
 
 .ai-local { display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: .9; flex-wrap: wrap; }
 .menu-title { padding: 8px 12px 4px; font-size: 12px; opacity: .7; }
+.problems { display: flex; flex-direction: column; gap: 2px; }
+.problem { display: flex; gap: 8px; align-items: baseline; text-align: left; background: none; border: 0; color: var(--fg); padding: 6px 4px; border-radius: 6px; font-size: 13px; }
+.problem:active { background: var(--line); }
+.problem .sev { color: #c75450; } .problem.warning .sev { color: #d9a343; }
+.problem .msg { flex: 1; } .problem .loc { opacity: .6; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.tab .count { margin-right: 5px; background: #c75450; color: #fff; border-radius: 8px; padding: 0 5px; font-size: 11px; }

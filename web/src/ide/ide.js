@@ -241,9 +241,10 @@ function renderPanel() {
   panel.classList.toggle("open", S.panelOpen);
   const head = $("#panel-head");
   head.innerHTML = "";
-  const tabs = S.mode === "playground" ? [["console", "Console"]] : [["testcase", "Testcase"], ["result", "Result"]];
+  const tabs = (S.mode === "playground" ? [["console", "Console"]] : [["testcase", "Testcase"], ["result", "Result"]]).concat([["problems", "Problems"]]);
   for (const [id, label] of tabs) {
-    const dot = id === "result" && S.result ? h("span", { class: "dot " + statusClass(S.result.status) }) : null;
+    const dot = id === "result" && S.result ? h("span", { class: "dot " + statusClass(S.result.status) })
+      : id === "problems" && S.problemCount ? h("span", { class: "count", text: String(S.problemCount) }) : null;
     head.append(h("button", { class: "tab" + (S.panel === id && S.panelOpen ? " on" : ""), onclick: () => setPanel(id, !(S.panel === id && S.panelOpen)) }, dot, label));
   }
   head.append(h("div", { class: "spacer" }), h("button", { class: "btn icon toggle", "aria-label": S.panelOpen ? "Collapse" : "Expand", onclick: () => setPanel(S.panel, !S.panelOpen) }, icon("chev")));
@@ -252,6 +253,7 @@ function renderPanel() {
   if (!S.panelOpen) return;
   if (S.panel === "testcase") body.append(renderCases());
   else if (S.panel === "result") body.append(renderResult());
+  else if (S.panel === "problems") body.append(renderProblems());
   else body.append(renderConsole());
 }
 
@@ -559,6 +561,16 @@ function resetCode() {
   toast("Reset to the starter code");
 }
 
+// IntelliJ "Problems" tool window: every error and warning, tap to jump
+function renderProblems() {
+  const list = editor.diagnostics();
+  const wrap = h("div", { class: "problems" });
+  if (!list.length) wrap.append(h("div", { class: "muted", text: "No problems found." }));
+  for (const d of list) wrap.append(h("button", { class: "problem " + d.severity, onclick: () => editor.goto(d.line, d.col) },
+    h("span", { class: "sev", text: d.severity === "error" ? "●" : "▲" }), h("span", { class: "msg", text: d.message }), h("span", { class: "loc", text: `${d.line}:${d.col}` })));
+  return wrap;
+}
+
 // IntelliJ "File Structure" popup: jump to a class or method
 document.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "F12") { e.preventDefault(); showStructure(); } });
 function showStructure() {
@@ -783,6 +795,7 @@ function boot() {
     onChange: (code) => { S.codes[S.lang] = code; saveCode(S.lang, code); },
     onRun: () => api.run("run"),
     onSubmit: () => (S.mode === "playground" ? runMain() : run("submit")),
+    onLint: () => { const n = editor ? editor.diagnostics().length : 0; if (n !== S.problemCount || S.panel === "problems") { S.problemCount = n; renderPanel(); } },
   });
   applyTheme();
   renderToolbar();

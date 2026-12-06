@@ -7,7 +7,7 @@ import { defaultKeymap, history, historyKeymap, indentWithTab, toggleComment, co
   moveLineUp, moveLineDown, undo, redo, selectAll, indentSelection, selectParentSyntax, simplifySelection, cursorMatchingBracket } from "@codemirror/commands";
 import { autocompletion, completionKeymap, closeBrackets, closeBracketsKeymap, snippetCompletion, startCompletion,
   acceptCompletion, completionStatus } from "@codemirror/autocomplete";
-import { linter, lintGutter, setDiagnostics } from "@codemirror/lint";
+import { linter, lintGutter, setDiagnostics, forEachDiagnostic } from "@codemirror/lint";
 import { searchKeymap, highlightSelectionMatches, openSearchPanel, gotoLine } from "@codemirror/search";
 import { java } from "@codemirror/lang-java";
 import { python } from "@codemirror/lang-python";
@@ -75,7 +75,7 @@ function fixRange(state, from, to) {
   return [from, to];
 }
 
-export function createEditor({ parent, doc, language, settings, engine, getSpec, onChange, onRun, onSubmit }) {
+export function createEditor({ parent, doc, language, settings, engine, getSpec, onChange, onRun, onSubmit, onLint }) {
   let lang = language;
   let lastLint = 0;
 
@@ -196,7 +196,7 @@ export function createEditor({ parent, doc, language, settings, engine, getSpec,
       plainPunctuation,
       keymap.of([...ideKeymap, ...closeBracketsKeymap, ...completionKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, ...foldKeymap, indentWithTab]),
       EditorView.contentAttributes.of({ autocorrect: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Code editor" }),
-      EditorView.updateListener.of((u) => { if (u.docChanged) onChange(u.state.doc.toString()); if (u.docChanged || u.selectionSet) signature.update(u.view, u); }),
+      EditorView.updateListener.of((u) => { if (u.transactions.some((t) => t.effects.some((e) => e.is(setDiagnostics)))) onLint && onLint(); if (u.docChanged) onChange(u.state.doc.toString()); if (u.docChanged || u.selectionSet) signature.update(u.view, u); }),
     ],
   });
   const view = new EditorView({ state, parent });
@@ -214,6 +214,12 @@ export function createEditor({ parent, doc, language, settings, engine, getSpec,
     },
     setDoc(text) { view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text }, selection: { anchor: 0 } }); },
     getDoc() { return view.state.doc.toString(); },
+    /** Current errors and warnings (IntelliJ Problems tool window). */
+    diagnostics() {
+      const out = [];
+      forEachDiagnostic(view.state, (d, from) => { const line = view.state.doc.lineAt(from); out.push({ line: line.number, col: from - line.from + 1, message: d.message, severity: d.severity }); });
+      return out;
+    },
     renameSymbol() { const ok = renameSymbol(view); view.focus(); return ok; },
     gotoLine() { gotoLine(view); },
     find() { openSearchPanel(view); },
